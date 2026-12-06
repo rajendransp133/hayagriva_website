@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${SITE.name} · CBSE school in Pudukkottai`, template: `%s · ${SITE.name}` },
     applicationName: SITE.name,
     category: "education",
-    keywords: ["Hayagriva International School", "CBSE school Pudukkottai", "CBSE school Kaikurichi", "Pre-KG admission Pudukkottai", "school admissions 2027-28 Pudukkottai", "Aranthangi Road school"],
+    keywords: ["Hayagriva International School", "CBSE school Pudukkottai", "CBSE school Kaikurichi", "LKG admission Pudukkottai", "school admissions 2027-28 Pudukkottai", "Aranthangi Road school"],
     formatDetection: { telephone: false, email: false, address: false },
     // Indexing is allowed by default; only ask Google for large picture previews. /admin and 404 add noindex themselves.
     robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1 } },

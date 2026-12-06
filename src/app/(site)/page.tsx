@@ -67,14 +67,14 @@ export default async function Home() {
           <span className="hero-ribbon"><span className="hero-band">{headline[0]}<br className="hero-br" /> {headline[1]}</span></span>
         </h1>
         <div className="pointer-events-none absolute bottom-0 left-[max(2%,var(--m))] z-[1] hidden lg:block">
-          <Img sizes="(min-width: 1024px) 25vw, 60vw" src={pic(pics, "home.hero-left")} alt="Pre-KG children in the yellow Hayagriva uniform" className="hop h-[34svh] w-auto" />
+          <Img sizes="(min-width: 1024px) 25vw, 60vw" src={pic(pics, "home.hero-left")} alt="Young children in the yellow Hayagriva uniform" className="hop h-[34svh] w-auto" />
         </div>
         <div className="pointer-events-none absolute bottom-0 right-[max(2%,var(--m))] z-[1] hidden lg:block">
           <Img sizes="(min-width: 1024px) 25vw, 60vw" src={pic(pics, "home.hero-right")} alt="Middle-school students in the Hayagriva uniform" className="hop h-[37svh] w-auto" style={{ animationDelay: "1.4s" }} />
         </div>
         <div className="absolute inset-x-0 bottom-[clamp(40px,7svh,64px)] z-[1] wrap text-center text-paper">
           <p className="mx-auto max-w-[30ch] text-(length:--t-lead) leading-snug text-white sm:max-w-[44ch]">
-            A CBSE school in Kaikurichi, Pudukkottai, for Pre-KG to Grade VIII.{" "}
+            A CBSE school in Kaikurichi, Pudukkottai, for LKG to Grade VIII.{" "}
             {mode.open ? `Now enrolling for ${mode.year}.` : "Rooted in values, guided by wisdom, inspired by excellence."}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -186,9 +186,9 @@ export default async function Home() {
                   <Img sizes="(min-width: 768px) 20vw, 45vw" src={l.image} alt={`${l.name}, ${l.role}`} loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div>
-                  <p className="font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-teal text-(length:--t-display)">{l.years}</p>
-                  <p className="mt-2 text-(length:--t-body) font-semibold leading-[1.35]">{l.line}</p>
-                  <h3 className="mt-3 font-display text-(length:--t-h3) sm:mt-5 font-bold leading-tight text-teal-deep">{l.name}</h3>
+                  {l.years && <p className="font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-teal text-(length:--t-display)">{l.years}</p>}
+                  {l.line && <p className="mt-2 text-(length:--t-body) font-semibold leading-[1.35]">{l.line}</p>}
+                  <h3 className={`${l.years || l.line ? "mt-3 sm:mt-5" : ""} font-display text-(length:--t-h3) font-bold leading-tight text-teal-deep`}>{l.name}</h3>
                   <p className="text-(length:--t-small)">{l.role}</p>
                 </div>
               </article>

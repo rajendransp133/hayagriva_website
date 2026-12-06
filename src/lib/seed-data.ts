@@ -25,13 +25,13 @@ export const seedSettings: Settings = {
 };
 
 export const seedNotices: Notice[] = [
-  { id: "n1", title: "Admissions open for 2027–28: Pre-KG to Grade VIII", body: "Application forms are available at the admission office in Periyar Nagar and online through the enquiry form.", date: "2026-12-01", category: "notice", in_ticker: true, published: true },
+  { id: "n1", title: "Admissions open for 2027–28: LKG to Grade VIII", body: "Application forms are available at the admission office in Periyar Nagar and online through the enquiry form.", date: "2026-12-01", category: "notice", in_ticker: true, published: true },
   { id: "n2", title: "Admission office now open at Periyar Nagar, Pudukkottai", body: SITE.officeAddress, date: "2026-11-20", category: "notice", in_ticker: true, published: true },
   { id: "n3", title: "School uniform: sports uniform on Wednesdays", body: "Students wear the prescribed regular uniform on all working days, except Wednesdays, when the sports uniform must be worn.", date: "2026-11-27", category: "circular", in_ticker: true, published: true },
 ];
 
 export const seedEvents: EventItem[] = [
-  { id: "e2", slug: "admission-launch-2027", title: "Admission launch for 2027–28", date: "2026-12-01", place: "Admission office, Periyar Nagar", summary: "Applications open for Pre-KG to Grade VIII.", body: "Admissions for the academic year 2027–28 are now open.", cover_url: "/media/poster-2027.jpg", photos: ["/media/poster-2027.jpg"], published: true },
+  { id: "e2", slug: "admission-launch-2027", title: "Admission launch for 2027–28", date: "2026-12-01", place: "Admission office, Periyar Nagar", summary: "Applications open for LKG to Grade VIII.", body: "Admissions for the academic year 2027–28 are now open.", cover_url: "/media/poster-2027-en.jpg", photos: ["/media/poster-2027-en.jpg"], published: true },
 ];
 
 export const seedVideos: Video[] = [];
@@ -46,7 +46,7 @@ export const seedResources: Doc[] = [
 export const seedAlbums: Album[] = [
   { id: "a1", slug: "our-campus", title: "Our campus", date: "2026-11-27", category: "gallery", description: "The Kaikurichi campus on Aranthangi Road.", cover_url: "/media/campus.jpg", photos: ["/media/campus.jpg", "/media/campus-front.jpg", "/media/campus-wide.jpg"], published: true },
   { id: "a2", slug: "uniforms", title: "Our uniforms", date: "2026-11-27", category: "gallery", description: "The Hayagriva school uniform.", cover_url: "/media/uniform-pair.webp", photos: ["/media/prekg.webp", "/media/uniform-pair.webp", "/media/lav.webp", "/media/teens.webp"], published: true },
-  { id: "a3", slug: "admission-poster", title: "Admissions 2027–28", date: "2026-12-01", category: "gallery", description: "The admission poster.", cover_url: "/media/poster-2027.jpg", photos: ["/media/poster-2027.jpg"], published: true },
+  { id: "a3", slug: "admission-poster", title: "Admissions 2027–28", date: "2026-12-01", category: "gallery", description: "The admission poster.", cover_url: "/media/poster-2027-en.jpg", photos: ["/media/poster-2027-en.jpg"], published: true },
   { id: "a4", slug: "play-areas", title: "Play areas", date: "2026-11-20", category: "facilities", description: "Indoor and outdoor children's play areas.", cover_url: "/media/kidszone.jpg", photos: ["/media/kidszone.jpg", "/media/kgindoor.jpg", "/media/kgoutdoor.jpg"], published: true }, // SAMPLE pictures
   { id: "a5", slug: "classrooms", title: "Classrooms & labs", date: "2026-11-20", category: "facilities", description: "Smart classrooms, library, science and computer laboratories.", cover_url: "/media/smart.jpg", photos: ["/media/smart.jpg", "/media/library.jpg", "/media/science.jpg", "/media/computer.jpg"], published: true }, // SAMPLE pictures
   { id: "a6", slug: "sports", title: "Sports", date: "2026-11-20", category: "sports", description: "Outdoor and indoor games.", cover_url: "/media/football.jpg", photos: ["/media/football.jpg", "/media/volleyball.jpg", "/media/basketball.jpg", "/media/tabletennis.jpg", "/media/carrom.jpg", "/media/chess.jpg"], published: true }, // SAMPLE pictures
@@ -55,10 +55,11 @@ export const seedAlbums: Album[] = [
 ];
 
 export const seedBanners: Banner[] = [
-  { id: "b1", title: "Admissions open 2027–28", image_url: "/media/poster-2027.jpg", full_url: "/media/poster-2027-full.jpg", link: null, published: true },
+  { id: "b1", title: "Admissions open 2027–28 (English)", image_url: "/media/poster-2027-en.jpg", full_url: "/media/poster-2027-en-full.jpg", link: null, published: true },
+  { id: "b2", title: "Admissions open 2027–28 (Tamil)", image_url: "/media/poster-2027-ta.jpg", full_url: null, link: null, published: true },
 ];
 export const seedPopups: Popup[] = [
-  { id: "p1", title: "Admissions open for 2027–28", message: "Pre-KG to Grade VIII · CBSE. Visit the admission office at Periyar Nagar or send an enquiry.", images: ["/media/poster-2027.jpg"], link: "/admissions#enquire", link_label: "Enquire now", published: true },
+  { id: "p1", title: "Admissions open for 2027–28", message: "LKG to Grade VIII · CBSE. Visit the admission office at Periyar Nagar or send an enquiry.", images: ["/media/poster-2027-en.jpg"], link: "/admissions#enquire", link_label: "Enquire now", published: true },
 ];
 export const seedDisclosures: Doc[] = [
   { id: "d1", title: "General information", category: "A. General information", published: true, sort: 1 },
@@ -81,7 +82,7 @@ export const seedDisclosures: Doc[] = [
 export const BG_SLOTS = [
   { value: "home-intro", label: "Home · Aspire, rise & shine" },
   { value: "home-features", label: "Home · What every child gets (saffron)" },
-  { value: "home-classes", label: "Home · Pre-KG to Grade VIII" },
+  { value: "home-classes", label: "Home · LKG to Grade VIII" },
   { value: "home-leaders", label: "Home · Led by experience" },
   { value: "home-story", label: "Home · Story (dark teal)" },
   { value: "home-gallery", label: "Home · Life at Hayagriva" },

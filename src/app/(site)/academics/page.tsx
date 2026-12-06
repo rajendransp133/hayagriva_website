@@ -8,7 +8,7 @@ import { getAlbums, getMode, getPics } from "@/lib/data";
 import { ACADEMIC_FOCUS, ECA } from "@/lib/site";
 import { lists, pic } from "@/lib/images";
 
-export const generateMetadata = () => seo({ path: "/academics", title: "Academics & sports", description: "CBSE curriculum from Pre-KG to Grade VIII, guided by NCF and NEP 2020, with sports, extra-curricular activities and morning wellness at Hayagriva International School." });
+export const generateMetadata = () => seo({ path: "/academics", title: "Academics & sports", description: "CBSE curriculum from LKG to Grade VIII, guided by NCF and NEP 2020, with sports, extra-curricular activities and morning wellness at Hayagriva International School." });
 export const revalidate = 300;
 
 const FILLS = ["bg-teal-deep text-paper", "bg-teal text-paper", "bg-teal-mid text-paper", "bg-teal-light text-teal-deep"];
@@ -21,7 +21,7 @@ export default async function Academics() {
   const sportsAlbums = albums.filter((a) => a.category === "sports");
   return (
     <>
-      <PageHero tone="saffron" slot="page-academics" title="Joyful CBSE learning" intro="Pre-KG to Grade VIII on the CBSE curriculum, guided by the National Curriculum Framework and aligned with NEP 2020, with technology-enabled teaching and NCERT learning outcomes." image={pic(pics, "academics.hero")} imageAlt="Two primary students in the Hayagriva uniform" cutout />
+      <PageHero tone="saffron" slot="page-academics" title="Joyful CBSE learning" intro="LKG to Grade VIII on the CBSE curriculum, guided by the National Curriculum Framework and aligned with NEP 2020, with technology-enabled teaching and NCERT learning outcomes." image={pic(pics, "academics.hero")} imageAlt="Two primary students in the Hayagriva uniform" cutout />
 
       <section data-hdr="paper" className="chapter isolate bg-paper">
         <Backdrop color="#fbf6e1" pattern="teal" />
@@ -51,7 +51,7 @@ export default async function Academics() {
         <div className="wrap grid12 items-center gap-y-10">
           <div className="col-span-12 lg:col-span-6" data-reveal>
             <h2 className="t-h2">Early years, a joyful beginning</h2>
-            <p className="mt-6 text-(length:--t-lead) leading-[1.5]">Our Nursery and Kindergarten programme follows NCF-FS 2022, with play-based, activity-based, Montessori-inspired and experiential learning.</p>
+            <p className="mt-6 text-(length:--t-lead) leading-[1.5]">Our Kindergarten programme (LKG and UKG) follows NCF-FS 2022, with play-based, activity-based, Montessori-inspired and experiential learning.</p>
             <p className="mt-4 text-(length:--t-body) leading-[1.55]">Through storytelling, rhymes, music, movement, art and purposeful play, children explore, discover and learn at their own pace, growing in confidence, independence, cooperation and environmental awareness.</p>
             <ul className="mt-8 flex flex-wrap gap-[10px]">
               {EARLY.map((e) => <li key={e} className="rounded-full bg-paper px-4 py-2 text-(length:--t-small) font-bold">{e}</li>)}
@@ -116,11 +116,6 @@ export default async function Academics() {
                     </div>
                     <p className="mt-2 text-(length:--t-body) font-bold">{s.name}</p>
                   </li>
-                ))}
-              </ul>
-              <ul className="mt-5 flex flex-wrap gap-[10px]" aria-label={`More ${k} games`}>
-                {SPORTS[k === "outdoor" ? "outdoorMore" : "indoorMore"].map((n) => (
-                  <li key={n} className="rounded-full bg-saffron px-5 py-2 text-(length:--t-body) font-bold text-ink">{n}</li>
                 ))}
               </ul>
             </div>

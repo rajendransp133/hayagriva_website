@@ -5,7 +5,7 @@ export const SITE = {
   name: "Hayagriva International School",
   short: "Hayagriva",
   board: "CBSE",
-  classes: "Pre-KG to Grade VIII",
+  classes: "LKG to Grade VIII",
   year: "2027–28",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://hayagrivainternationalschool.com",
   phone: "+91 81226 23546",
@@ -52,7 +52,6 @@ export const NAV: NavItem[] = [
 ];
 
 export const CLASSES = [
-  "Pre-KG",
   "LKG",
   "UKG",
   "Grade I",
@@ -67,7 +66,6 @@ export const CLASSES = [
 
 // Recommended minimum age as on 31 July of the joining year (client doc: LKG 4, Grade I 6).
 export const CLASS_MIN_AGE: Record<(typeof CLASSES)[number], number> = {
-  "Pre-KG": 3,
   LKG: 4,
   UKG: 5,
   "Grade I": 6,
@@ -84,11 +82,11 @@ export const STAGES = [
   {
     id: "foundational",
     name: "Foundational",
-    classes: "Pre-KG · LKG · UKG · Grade I · Grade II",
-    members: ["Pre-KG", "LKG", "UKG", "Grade I", "Grade II"],
+    classes: "LKG · UKG · Grade I · Grade II",
+    members: ["LKG", "UKG", "Grade I", "Grade II"],
     text: "Guided by NCF-FS 2022, with play-based, activity-based, Montessori-inspired and experiential learning.",
     image: "/media/prekg.webp",
-    alt: "Two Pre-KG children in the yellow Hayagriva uniform with backpacks",
+    alt: "Two young children in the yellow Hayagriva uniform with backpacks",
   },
   {
     id: "preparatory",
@@ -184,14 +182,21 @@ export const SPORTS = {
     { name: "Football", image: "/media/football.jpg" },
     { name: "Volleyball", image: "/media/volleyball.jpg" },
     { name: "Basketball", image: "/media/basketball.jpg" },
+    { name: "Cricket", image: "/media/cricket.jpg" },
+    { name: "Kabaddi", image: "/media/kabaddi.jpg" },
+    { name: "Pickleball", image: "/media/pickleball.jpg" },
+    { name: "Athletics", image: "/media/athletics.jpg" },
+    { name: "Archery", image: "/media/archery.jpg" },
+    { name: "Skating", image: "/media/skating.jpg" },
   ],
   indoor: [
     { name: "Table tennis", image: "/media/tabletennis.jpg" },
     { name: "Carrom", image: "/media/carrom.jpg" },
     { name: "Chess", image: "/media/chess.jpg" },
+    { name: "Ludo", image: "/media/ludo.jpg" },
+    { name: "Scrabble", image: "/media/scrabble.jpg" },
+    { name: "Board games", image: "/media/boardgames.jpg" },
   ],
-  outdoorMore: ["Pickleball", "Kabaddi", "Cricket", "Athletics", "Archery", "Skating"],
-  indoorMore: ["Ludo", "Scrabble", "Board games"],
 };
 
 export const ECA = [
@@ -200,7 +205,9 @@ export const ECA = [
   { group: "Creative arts", items: ["Art", "Craft"] },
 ];
 
-export const LEADERS = [
+export type Leader = { key: string; name: string; role: string; years?: number; line?: string; image: string };
+
+export const LEADERS: Leader[] = [
   {
     key: "chairman",
     name: "ARS. Subramanian",
@@ -210,9 +217,24 @@ export const LEADERS = [
     image: "/media/chairman.jpg",
   },
   {
+    key: "president",
+    name: "SP. Shanti",
+    role: "President",
+    years: 15,
+    line: "years of school leadership",
+    image: "/media/president.jpg",
+  },
+  {
+    key: "executive-director",
+    name: "SP. Ramu",
+    role: "Executive Director",
+    image: "/media/executive-director.jpg",
+  },
+  {
+    // key stays "secretary": settings column secretary_message + image slot leader.secretary
     key: "secretary",
     name: "R. Aswini Nachammai",
-    role: "Secretary",
+    role: "Correspondent",
     years: 7,
     line: "years of academic experience",
     image: "/media/secretary-portrait.jpg",
@@ -221,6 +243,19 @@ export const LEADERS = [
 
 // Pictures not owned by the school (stand-ins until the school uploads its own).
 export const CREDITS = [
+  {"what": "Sports: pickleball", "title": "Harry B. Anderson Tennis Center - Pickleball Courts 1-3.jpg", "creator": "GA Kevin", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_1-3.jpg"},
+  {"what": "Sports: kabaddi", "title": "Kabaddi Tournament, Ramakrishna Mission, Coimbatore (2)", "creator": "Belur Math, Howrah", "license": "pdm", "page": "https://www.flickr.com/photos/112254964@N05/24581506517"},
+  {"what": "Sports: cricket", "title": "U S service members play cricket and softball with local nationals (9077131", "creator": "U.S. Air Force photo by Staff Sgt. Nash Truitt", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:U_S_service_members_play_cricket_and_softball_with_local_nationals_(9077131).jpg"},
+  {"what": "Sports: athletics", "title": "USMC-111011-M-WO380-076.jpg", "creator": "Cpl. Kristin E. Moreno", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:USMC-111011-M-WO380-076.jpg"},
+  {"what": "Sports: archery", "title": "Project 366 #239: 260812 Stay On Target!", "creator": "comedy_nose", "license": "pdm", "page": "https://www.flickr.com/photos/23408922@N07/7865159650"},
+  {"what": "Sports: skating", "title": "Pair of Roller skates.jpg", "creator": "Eimanam", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Pair_of_Roller_skates.jpg"},
+  {"what": "Indoor games: ludo", "title": "Bodleian Libraries, Ludo & royal ludo.jpg", "creator": "Unknown", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Bodleian_Libraries,_Ludo_%26_royal_ludo.jpg"},
+  {"what": "Indoor games: scrabble", "title": "Scrabble Finnish game.jpg", "creator": "Apinanaivot", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Scrabble_Finnish_game.jpg"},
+  {"what": "Indoor games: board games", "title": "Memory (game).JPG", "creator": "Photo by KF, July 2005.", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Memory_(game).JPG"},
+  {"what": "About values: Mata", "title": "Yashoda with Krishna, Raja Ravi Varma.jpg", "creator": "Raja Ravi Varma", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Yashoda_with_Krishna,_Raja_Ravi_Varma.jpg"},
+  {"what": "About values: Pita", "title": "Unknown artist, India - Vasudeva carries the Infant Krishna across the Yamu", "creator": "anonymous", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Unknown_artist,_India_-_Vasudeva_carries_the_Infant_Krishna_across_the_Yamuna_River_-_93.3_-_Minneapolis_Institute_of_Art.jpg"},
+  {"what": "About values: Guru", "title": "Krishna and Balarama Studying with the Brahman Sandipani (1525-1550 CE).jpg", "creator": "Michigan University", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Krishna_and_Balarama_Studying_with_the_Brahman_Sandipani_(1525-1550_CE).jpg"},
+  {"what": "About values: Deivam", "title": "Raja Ravi Varma, Goddess Saraswati.jpg", "creator": "Raja Ravi Varma", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Goddess_Saraswati.jpg"},
   { "what": "Background: coloured pencils", "title": "Coloring pencils background", "creator": "rawpixel", "license": "CC0", "page": "https://www.rawpixel.com/image/5908058/image-background-public-domain-art" },
   { "what": "Background: school desk (white)", "title": "Office supplies background", "creator": "rawpixel", "license": "CC0", "page": "https://www.rawpixel.com/image/5967300/office-supplies-background" },
   { "what": "Background: school desk (yellow)", "title": "Office supplies background", "creator": "rawpixel", "license": "CC0", "page": "https://www.rawpixel.com/image/5966927/office-supplies-background" },

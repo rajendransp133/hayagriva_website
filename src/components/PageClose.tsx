@@ -5,7 +5,7 @@ import { pic } from "@/lib/images";
 
 const PICS = [
   { key: "close.1", alt: "The Hayagriva campus at golden hour", cls: "object-cover object-bottom" },
-  { key: "close.2", alt: "Pre-KG children in the yellow uniform", cls: "object-contain object-bottom bg-saffron-light" },
+  { key: "close.2", alt: "Young children in the yellow uniform", cls: "object-contain object-bottom bg-saffron-light" },
   { key: "close.3", alt: "An AC smart classroom", cls: "object-cover" },
   { key: "close.4", alt: "Primary students in the lavender and grey uniform", cls: "object-contain object-bottom bg-teal-light" },
 ];

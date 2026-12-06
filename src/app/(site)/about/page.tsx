@@ -12,10 +12,10 @@ export const revalidate = 300;
 
 // The traditional order of reverence, mother to the divine: each step rises and deepens.
 const VALUES = [
-  { word: "Mata", meaning: "Mother", text: "Unconditional love, care and compassion.", cls: "bg-paper text-teal-deep", h: "lg:min-h-[300px]" },
-  { word: "Pita", meaning: "Father", text: "Inner strength, guidance and personal responsibility.", cls: "bg-teal-light text-teal-deep", h: "lg:min-h-[360px]" },
-  { word: "Guru", meaning: "Teacher", text: "Knowledge, guidance and timeless wisdom.", cls: "bg-teal text-paper", h: "lg:min-h-[420px]" },
-  { word: "Deivam", meaning: "Divine", text: "Faith, gratitude and humility.", cls: "bg-teal-deep text-paper", h: "lg:min-h-[480px]" },
+  { word: "Mata", meaning: "Mother", alt: "Yashoda with the young Krishna, painting by Raja Ravi Varma", text: "Unconditional love, care and compassion.", cls: "bg-paper text-teal-deep" },
+  { word: "Pita", meaning: "Father", alt: "Vasudeva carrying the infant Krishna across the Yamuna, Indian miniature painting", text: "Inner strength, guidance and personal responsibility.", cls: "bg-teal-light text-teal-deep" },
+  { word: "Guru", meaning: "Teacher", alt: "Krishna and Balarama studying with their guru Sandipani, Indian manuscript painting", text: "Knowledge, guidance and timeless wisdom.", cls: "bg-teal text-paper" },
+  { word: "Deivam", meaning: "Divine", alt: "Goddess Saraswati with her veena, painting by Raja Ravi Varma", text: "Faith, gratitude and humility.", cls: "bg-teal-deep text-paper" },
 ];
 
 const MOTTO = [
@@ -65,11 +65,14 @@ export default async function About() {
             <p className="mt-6 max-w-[38ch] text-(length:--t-body) leading-[1.55]">Our values embody the essence of Hayagriva, drawing on timeless principles that shape our character and guide our lives.</p>
             <p className="mt-4 max-w-[38ch] text-(length:--t-body) font-semibold leading-[1.55]">These values form the roots of our character and the foundation of our educational journey.</p>
           </div>
-          <ol className="col-span-12 grid gap-[10px] sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4 lg:items-end" data-reveal>
+          <ol className="col-span-12 grid gap-[10px] sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4" data-reveal>
             {VALUES.map((v) => (
-              <li key={v.word} className={`flex min-h-[220px] flex-col justify-between gap-8 rounded-[24px] p-6 ${v.h} ${v.cls}`}>
-                <p className="font-display text-(length:--t-h3) font-extrabold leading-none">{v.word}</p>
-                <div>
+              <li key={v.word} className={`flex flex-col gap-5 rounded-[24px] p-3 pb-6 ${v.cls}`}>
+                <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-paper">
+                  <Img sizes="(min-width: 1024px) 15vw, (min-width: 640px) 45vw, 90vw" src={pic(pics, `about.value-${v.word.toLowerCase()}`)} alt={v.alt} className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <p className="px-3 font-display text-(length:--t-h3) font-extrabold leading-none">{v.word}</p>
+                <div className="px-3">
                   <p className="text-(length:--t-card) font-bold">{v.meaning}</p>
                   <p className="mt-2 text-(length:--t-small) leading-[1.45]">{v.text}</p>
                 </div>
@@ -147,7 +150,7 @@ export default async function About() {
               <h2 className="t-h2 text-teal-deep">{l.role}&apos;s message</h2>
               <blockquote className="mt-8 text-(length:--t-lead) leading-[1.55]">“{messages[l.key as keyof typeof messages]}”</blockquote>
               <p className="mt-8 font-display text-(length:--t-h3) font-bold text-teal-deep">{l.name}</p>
-              <p className="text-(length:--t-body)">{l.role} · {l.years} {l.line}</p>
+              <p className="text-(length:--t-body)">{l.role}{l.years ? ` · ${l.years} ${l.line}` : ""}</p>
             </div>
           </div>
         </section>

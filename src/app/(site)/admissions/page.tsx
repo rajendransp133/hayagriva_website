@@ -9,8 +9,8 @@ import { pic } from "@/lib/images";
 export async function generateMetadata(): Promise<Metadata> {
   const mode = await getMode();
   return mode.open
-    ? seo({ path: "/admissions", title: `Admissions ${mode.year}`, description: `Admissions open for Pre-KG to Grade VIII (CBSE) for ${mode.year} at Hayagriva International School, Kaikurichi, Pudukkottai. Age criteria, documents and enquiry form.` })
-    : seo({ path: "/admissions", title: "Admissions", description: "Admission information for Pre-KG to Grade VIII (CBSE) at Hayagriva International School, Pudukkottai: age criteria and documents." });
+    ? seo({ path: "/admissions", title: `Admissions ${mode.year}`, description: `Admissions open for LKG to Grade VIII (CBSE) for ${mode.year} at Hayagriva International School, Kaikurichi, Pudukkottai. Age criteria, documents and enquiry form.` })
+    : seo({ path: "/admissions", title: "Admissions", description: "Admission information for LKG to Grade VIII (CBSE) at Hayagriva International School, Pudukkottai: age criteria and documents." });
 }
 export const revalidate = 300;
 
@@ -32,8 +32,8 @@ export default async function Admissions() {
     <>
       <PageHero slot="page-admissions" tone="saffron" title={mode.open ? `Admissions ${mode.year}` : "Admissions"}
         intro={mode.open
-          ? "Pre-KG to Grade VIII, CBSE curriculum. For any information regarding admission, please contact the school office."
-          : "Admissions for the next academic year will be announced here. For any information regarding admission, please contact the school office."} image={pic(pics, "admissions.hero")} imageAlt="Two Pre-KG children in the yellow Hayagriva uniform" cutout />
+          ? "LKG to Grade VIII, CBSE curriculum. For any information regarding admission, please contact the school office."
+          : "Admissions for the next academic year will be announced here. For any information regarding admission, please contact the school office."} image={pic(pics, "admissions.hero")} imageAlt="Two young children in the yellow Hayagriva uniform" cutout />
 
       <section data-hdr="paper" className="chapter bg-paper">
         <div className="wrap grid12 gap-y-20">

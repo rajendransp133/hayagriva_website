@@ -28,7 +28,7 @@ export const IMAGE_SLOTS: Slot[] = [
   ...STAGES.map((s) => ({ key: `stage.${s.id}`, page: "All pages", label: `${s.name} stage children (Home and Academics)`, src: s.image, note: CUTOUT })),
 
   // ── Home
-  { key: "home.hero-left", page: "Home", label: "Top · children on the left (Pre-KG pair)", src: "/media/prekg.webp", note: CUTOUT },
+  { key: "home.hero-left", page: "Home", label: "Top · children on the left (young pair)", src: "/media/prekg.webp", note: CUTOUT },
   { key: "home.hero-right", page: "Home", label: "Top · children on the right (senior pair)", src: "/media/teens.webp", note: CUTOUT },
   { key: "home.campus", page: "Home", label: "Campus photo", src: "/media/campus-wide.jpg" },
   ...FEATURES.map((f, i) => ({ key: `feature.${i + 1}`, page: "Home", label: `What every child gets · ${f.name}`, src: f.image })),
@@ -37,6 +37,10 @@ export const IMAGE_SLOTS: Slot[] = [
   { key: "about.hero", page: "About", label: "Top picture (school logo)", src: "/brand/heritage-seal-outline.png", note: CUTOUT },
   { key: "about.faculty", page: "About", label: "Experienced & dedicated faculty", src: "/media/classroom.jpg" },
   { key: "about.visit", page: "About", label: "Visit the campus", src: "/media/campus.jpg" },
+  { key: "about.value-mata", page: "About", label: "Our values · Mata (mother)", src: "/media/value-mata.jpg" },
+  { key: "about.value-pita", page: "About", label: "Our values · Pita (father)", src: "/media/value-pita.jpg" },
+  { key: "about.value-guru", page: "About", label: "Our values · Guru (teacher)", src: "/media/value-guru.jpg" },
+  { key: "about.value-deivam", page: "About", label: "Our values · Deivam (divine)", src: "/media/value-deivam.jpg" },
 
   // ── Academics
   { key: "academics.hero", page: "Academics", label: "Top picture", src: "/media/uniform-pair.webp", note: CUTOUT },

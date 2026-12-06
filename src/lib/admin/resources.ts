@@ -140,7 +140,7 @@ export const SETTINGS_FIELDS: Field[] = [
   { name: "vision_text", label: "Our vision", type: "textarea" },
   { name: "mission_text", label: "Our mission", type: "textarea" },
   { name: "chairman_message", label: "Chairman's message", type: "textarea" },
-  { name: "secretary_message", label: "Secretary's message", type: "textarea" },
+  { name: "secretary_message", label: "Correspondent's message", type: "textarea" },
 ];
 
 export function getResource(key: string) {

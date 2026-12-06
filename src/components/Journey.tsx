@@ -21,7 +21,7 @@ function classFor(dob: string, mode: Mode): { cls?: string; note: string } {
   const ref = new Date(mode.cutoffISO + "T00:00:00");
   let age = ref.getFullYear() - b.getFullYear();
   if (ref.getMonth() < b.getMonth() || (ref.getMonth() === b.getMonth() && ref.getDate() < b.getDate())) age--;
-  if (age < CLASS_MIN_AGE["Pre-KG"]) return { note: `Your child will be ${Math.max(age, 0)} on ${mode.cutoff}. Pre-KG starts at age 3 — we would love to meet you for ${mode.nextYear}.` };
+  if (age < CLASS_MIN_AGE.LKG) return { note: `Your child will be ${Math.max(age, 0)} on ${mode.cutoff}. LKG starts at age 4 — we would love to meet you for ${mode.nextYear}.` };
   const cls = CLASSES.find((c) => CLASS_MIN_AGE[c] === age);
   if (!cls) return { note: `Your child will be ${age} on ${mode.cutoff}. Our classes run up to Grade VIII — please call us to talk it through.` };
   return { cls, note: `Your child will be ${age} on ${mode.cutoff}.` };
@@ -49,12 +49,12 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
       
       <div className="wrap">
         <div className="grid12 gap-y-8" data-reveal>
-          <h2 className="t-h2 col-span-12 text-teal-deep lg:col-span-5">Pre-KG to Grade VIII, one campus</h2>
+          <h2 className="t-h2 col-span-12 text-teal-deep lg:col-span-5">LKG to Grade VIII, one campus</h2>
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
             <p className="text-(length:--t-body)">
               {mode.open
                 ? <>Three stages, one CBSE curriculum. Enter your child&apos;s date of birth to see the class they join in the {mode.year} year, based on age on {mode.cutoff}.</>
-                : <>Three stages, one CBSE curriculum, from the first day of Pre-KG to Grade VIII, all on one campus.</>}
+                : <>Three stages, one CBSE curriculum, from the first day of LKG to Grade VIII, all on one campus.</>}
             </p>
             {mode.open && (<>
             <label className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
