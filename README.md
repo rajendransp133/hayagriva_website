@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hayagriva International School — website
 
-## Getting Started
+Next.js 15 (App Router) + Tailwind v4 + Supabase (content, admin login, picture storage, enquiries).
+Live address: **https://hayagrivainternationalschool.com** (hosted on Vercel).
 
-First, run the development server:
-
+## Run on this computer
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # production build check
 ```
+Without Supabase keys the site runs on the starter content in `src/lib/seed-data.ts`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
+| Name | Where | What |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `.env.local` + Vercel | Supabase → Project settings → API |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `.env.local` + Vercel | Publishable (anon) key |
+| `NEXT_PUBLIC_SITE_URL` | `.env.local` + Vercel | `https://hayagrivainternationalschool.com` (canonical URLs, sitemap, link previews) |
+| `NEXT_PUBLIC_GA_ID` | Vercel (optional) | Google Analytics 4 measurement ID `G-XXXXXXX`; GA stays off without it |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Vercel (optional) | Search Console "HTML tag" code (only the `content` value) |
+| `SUPABASE_SERVICE_ROLE_KEY` | `.env.local` **only** | For `npm run seed`. **Never add it to Vercel.** |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy (Vercel)
+1. Push this folder to a GitHub repository → Vercel → **Add New Project** → import it (root directory = `website` if the repo holds the whole `hayagriva` folder). Framework preset: Next.js.
+2. Add the environment variables above (Production + Preview) → Deploy.
+3. **Domains** (Project → Settings → Domains): add `hayagrivainternationalschool.com` and `www.hayagrivainternationalschool.com`; set **www → redirect (308) to the apex**.
+   At the domain registrar's DNS:
+   - `A` record, host `@` → `76.76.21.21`
+   - `CNAME` record, host `www` → `cname.vercel-dns.com`
+   (Use the exact values Vercel shows if they differ.) HTTPS is issued automatically.
+4. **Supabase** → Authentication → URL Configuration: Site URL = `https://hayagrivainternationalschool.com`, add it to Redirect URLs. In SQL editor run `supabase/schema.sql` once (safe to re-run), incl. `alter table public.settings add column if not exists admission_year text;`.
+5. Vercel → Project → **Analytics** → Enable (Web Analytics, no cookie banner needed).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## After going live (SEO)
+1. **Google Search Console** → Add property → *Domain* `hayagrivainternationalschool.com` (verify with the DNS TXT record) — or *URL prefix* with the HTML tag in `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Then **Sitemaps → submit `sitemap.xml`** and use *URL inspection → Request indexing* for the home and admissions pages.
+2. **Google Business Profile** (biggest local win): create/claim "Hayagriva International School", category *School* / *CBSE school*, same address and phone as the website (+91 81226 23546), website link, photos of the campus. Add the admission office as its own listing only if it has its own signboard.
+3. **Bing Webmaster Tools** → import from Search Console.
+4. **Google Analytics 4** → create a property → web stream for the domain → copy `G-…` into Vercel → redeploy. Sent enquiries are reported as `generate_lead` events.
+5. Check link previews: paste the URL in WhatsApp; or https://www.opengraph.xyz.
+6. Check structured data: https://search.google.com/test/rich-results and https://validator.schema.org.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Where things live
+- Facts: `src/lib/site.ts` · starter content: `src/lib/seed-data.ts` · Supabase reads: `src/lib/data.ts`
+- SEO: `src/lib/seo.ts` (per-page canonical + Open Graph/Twitter), `src/app/layout.tsx` (site defaults, verification, analytics), `src/app/(site)/layout.tsx` (School JSON-LD), `src/app/sitemap.ts`, `src/app/robots.ts`, link-preview picture `public/og/hayagriva-og.jpg` (replaceable in `/admin/images`)
+- Security headers / caching: `next.config.ts`
+- Admin: `/admin` (Supabase email + password; only emails in the `admins` table)

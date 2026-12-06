@@ -1,0 +1,162 @@
+import { seo } from "@/lib/seo";
+import Img from "@/components/Img";
+import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import Backdrop from "@/components/Backdrop";
+import AlbumTile from "@/components/AlbumTile";
+import { getAlbums, getMode, getPics } from "@/lib/data";
+import { ACADEMIC_FOCUS, ECA } from "@/lib/site";
+import { lists, pic } from "@/lib/images";
+
+export const generateMetadata = () => seo({ path: "/academics", title: "Academics & sports", description: "CBSE curriculum from Pre-KG to Grade VIII, guided by NCF and NEP 2020, with sports, extra-curricular activities and morning wellness at Hayagriva International School." });
+export const revalidate = 300;
+
+const FILLS = ["bg-teal-deep text-paper", "bg-teal text-paper", "bg-teal-mid text-paper", "bg-teal-light text-teal-deep"];
+
+const EARLY = ["Foundational literacy & numeracy", "Language & communication", "Cognitive skills", "Fine & gross motor skills", "Creativity", "Problem-solving", "Sensory awareness", "Social & emotional skills", "Life skills"];
+
+export default async function Academics() {
+  const [albums, mode, pics] = await Promise.all([getAlbums(), getMode(), getPics()]);
+  const { SPORTS, STAGES } = lists(pics);
+  const sportsAlbums = albums.filter((a) => a.category === "sports");
+  return (
+    <>
+      <PageHero tone="saffron" slot="page-academics" title="Joyful CBSE learning" intro="Pre-KG to Grade VIII on the CBSE curriculum, guided by the National Curriculum Framework and aligned with NEP 2020, with technology-enabled teaching and NCERT learning outcomes." image={pic(pics, "academics.hero")} imageAlt="Two primary students in the Hayagriva uniform" cutout />
+
+      <section data-hdr="paper" className="chapter isolate bg-paper">
+        <Backdrop color="#fbf6e1" pattern="teal" />
+        <div className="wrap">
+          <div className="grid12 gap-y-6" data-reveal>
+            <h2 className="t-h2 col-span-12 text-teal-deep lg:col-span-5">The Hayagriva learning experience</h2>
+            <p className="col-span-12 text-(length:--t-lead) leading-[1.5] lg:col-span-6 lg:col-start-7">
+              We recognise every child as a unique individual with distinct abilities, interests and learning styles, and provide a nurturing, enriching and secure environment that empowers every child to realise their full potential.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-[10px] md:grid-cols-2" data-reveal>
+            {STAGES.map((s, i) => (
+              <li key={s.id} className={`grid grid-cols-[1fr_auto] items-end gap-4 overflow-hidden rounded-[24px] p-6 pb-0 sm:p-7 sm:pb-0 md:p-9 md:pb-0 ${i === 0 ? "md:col-span-2" : ""} ${FILLS[i]}`}>
+                <div className="pb-7 md:pb-9">
+                  <h3 className="font-display text-(length:--t-h3) font-extrabold leading-none">{s.name} stage</h3>
+                  <p className="mt-2 text-[18px] font-semibold">{s.classes}</p>
+                  <p className="mt-6 max-w-[34ch] text-[18px]">{s.text}</p>
+                </div>
+                <Img sizes="(min-width: 1024px) 25vw, 60vw" src={s.image} alt={s.alt} className="h-[180px] w-auto object-contain object-bottom sm:h-[260px]" loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section data-hdr="saffron" className="chapter isolate bg-saffron">
+        <div className="wrap grid12 items-center gap-y-10">
+          <div className="col-span-12 lg:col-span-6" data-reveal>
+            <h2 className="t-h2">Early years, a joyful beginning</h2>
+            <p className="mt-6 text-(length:--t-lead) leading-[1.5]">Our Nursery and Kindergarten programme follows NCF-FS 2022, with play-based, activity-based, Montessori-inspired and experiential learning.</p>
+            <p className="mt-4 text-[18px] leading-[1.55]">Through storytelling, rhymes, music, movement, art and purposeful play, children explore, discover and learn at their own pace, growing in confidence, independence, cooperation and environmental awareness.</p>
+            <ul className="mt-8 flex flex-wrap gap-[10px]">
+              {EARLY.map((e) => <li key={e} className="rounded-full bg-paper px-4 py-2 text-[16px] font-bold">{e}</li>)}
+            </ul>
+          </div>
+          <div className="col-span-12 overflow-hidden rounded-[24px] lg:col-span-5 lg:col-start-8" data-reveal>
+            <Img src={pic(pics, "academics.early")} alt="A bright early-years classroom with learning materials" className="aspect-[4/5] w-full object-cover" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <section data-hdr="light" className="chapter isolate bg-saffron-light">
+        <Backdrop color="#f8c64e" pattern="ink" />
+        <div className="wrap grid12 gap-y-10">
+          <h2 className="t-h2 col-span-12 text-teal-deep lg:col-span-4" data-reveal>Our academic focus</h2>
+          <ul className="col-span-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-8" data-reveal>
+            {ACADEMIC_FOCUS.map(([h, t]) => (
+              <li key={h}>
+                <h3 className="text-[22px] font-bold">{h}</h3>
+                <p className="mt-1 text-[18px]">{t}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section data-hdr="deep" className="chapter bg-teal-deep text-paper">
+        <div className="wrap grid12 items-center gap-y-10">
+          <div className="col-span-12 overflow-hidden rounded-[24px] md:col-span-5" data-reveal>
+            <Img src={pic(pics, "academics.wellness")} alt="The open, green Hayagriva campus" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+          </div>
+          <div className="col-span-12 md:col-span-6 md:col-start-7" data-reveal>
+            <h2 className="t-h2">Morning wellness &amp; value education</h2>
+            <p className="mt-6 text-[18px] leading-[1.55]">Every school day begins with a morning prayer, then a structured wellness programme of Yoga and Brain Gym, for physical well-being, concentration and emotional balance.</p>
+            <ul className="mt-8 grid gap-[10px] sm:grid-cols-3">
+              {[["Prayer", "Every morning"], ["Yoga & Brain Gym", "Every morning"], ["Shloka class", "Every Tuesday"]].map(([h, t]) => (
+                <li key={h} className="rounded-[20px] bg-teal p-5">
+                  <p className="text-(length:--t-lead) font-bold text-saffron-light">{h}</p>
+                  <p className="mt-1 text-[16px]">{t}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sports" data-hdr="teal" className="chapter isolate scroll-mt-[76px] bg-teal text-paper">
+        <Backdrop color="#005f6b" pattern="light" />
+        <div className="wrap">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+            <h2 className="t-h2">Sports &amp; physical education</h2>
+            <p className="max-w-[40ch] text-[18px]">Our sports programme promotes physical fitness, teamwork, resilience and sportsmanship.</p>
+          </div>
+          {(["outdoor", "indoor"] as const).map((k) => (
+            <div key={k} className="mt-12">
+              <h3 className="font-display text-(length:--t-h3) font-bold text-saffron-light">{k === "outdoor" ? "Sports" : "Indoor games"}</h3>
+              <ul className="mt-5 grid grid-cols-2 gap-[10px] sm:grid-cols-3" data-reveal>
+                {SPORTS[k].map((s) => (
+                  <li key={s.name}>
+                    <div className="aspect-[4/3] overflow-hidden rounded-[24px] bg-teal-dark">
+                      <Img sizes="(min-width: 768px) 25vw, 50vw" src={s.image} alt={s.name} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
+                    </div>
+                    <p className="mt-2 text-[18px] font-bold">{s.name}</p>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-5 flex flex-wrap gap-[10px]" aria-label={`More ${k} games`}>
+                {SPORTS[k === "outdoor" ? "outdoorMore" : "indoorMore"].map((n) => (
+                  <li key={n} className="rounded-full bg-saffron px-5 py-2 text-[18px] font-bold text-ink">{n}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {sportsAlbums.length > 0 && (
+            <div className="mt-16">
+              <h3 className="font-display text-(length:--t-h3) font-bold text-saffron-light">Sports albums</h3>
+              <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4">
+                {sportsAlbums.map((a, i) => <AlbumTile key={a.id} album={a} i={i} />)}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="eca" data-hdr="paper" className="chapter scroll-mt-[76px] bg-paper">
+        <div className="wrap">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
+            <h2 className="t-h2 text-teal-deep">Extra-curricular activities</h2>
+            <p className="max-w-[44ch] text-[18px]">A diverse range of activities helps students discover their interests, nurture their talents and express their creativity.</p>
+          </div>
+          <ul className="mt-12 grid gap-[10px] md:grid-cols-2 lg:grid-cols-3" data-reveal>
+            {ECA.map((g, i) => (
+              <li key={g.group} className={`flex min-h-[300px] flex-col justify-between gap-8 rounded-[24px] p-7 md:p-9 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""} ${["bg-saffron text-ink", "bg-teal-deep text-paper", "bg-saffron-light text-ink"][i]}`}>
+                <h3 className="font-display text-(length:--t-h3) font-extrabold leading-[1.05]">{g.group}</h3>
+                <ul className="space-y-1 text-(length:--t-lead) font-semibold">
+                  {g.items.map((n) => <li key={n}>{n}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          {mode.open
+            ? <Link href="/admissions#enquire" className="btn mt-14">Enquire for {mode.year}</Link>
+            : <Link href="/contact" className="btn mt-14">Contact the school</Link>}
+        </div>
+      </section>
+    </>
+  );
+}
