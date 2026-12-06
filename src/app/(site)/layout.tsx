@@ -38,6 +38,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           "@type": "EducationalOrganization",
           name: `${SITE.name} · Admission office`,
           telephone: settings.phone,
+          hasMap: SITE.officeMapLink,
           address: { "@type": "PostalAddress", streetAddress: "1157, Ground Floor, Periyar Nagar, Rajagopalapuram", addressLocality: "Pudukkottai", postalCode: "622003", addressRegion: "Tamil Nadu", addressCountry: "IN" },
         },
       },

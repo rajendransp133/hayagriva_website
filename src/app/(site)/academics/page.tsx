@@ -5,7 +5,8 @@ import PageHero from "@/components/PageHero";
 import Backdrop from "@/components/Backdrop";
 import AlbumTile from "@/components/AlbumTile";
 import { getAlbums, getMode, getPics } from "@/lib/data";
-import { ACADEMIC_FOCUS, ECA } from "@/lib/site";
+import { ACADEMIC_FOCUS } from "@/lib/site";
+import Grades from "@/components/Grades";
 import { lists, pic } from "@/lib/images";
 
 export const generateMetadata = () => seo({ path: "/academics", title: "Academics & sports", description: "CBSE curriculum from LKG to Grade VIII, guided by NCF and NEP 2020, with sports, extra-curricular activities and morning wellness at Hayagriva International School." });
@@ -17,7 +18,7 @@ const EARLY = ["Foundational literacy & numeracy", "Language & communication", "
 
 export default async function Academics() {
   const [albums, mode, pics] = await Promise.all([getAlbums(), getMode(), getPics()]);
-  const { SPORTS, STAGES } = lists(pics);
+  const { ECA, SPORTS, STAGES } = lists(pics);
   const sportsAlbums = albums.filter((a) => a.category === "sports");
   return (
     <>
@@ -34,13 +35,13 @@ export default async function Academics() {
           </div>
           <ul className="mt-12 grid gap-[10px] md:grid-cols-2" data-reveal>
             {STAGES.map((s, i) => (
-              <li key={s.id} className={`grid grid-cols-[1fr_auto] items-end gap-4 overflow-hidden rounded-[24px] p-6 pb-0 sm:p-7 sm:pb-0 md:p-9 md:pb-0 ${i === 0 ? "md:col-span-2" : ""} ${FILLS[i]}`}>
-                <div className="pb-7 md:pb-9">
-                  <h3 className="font-display text-(length:--t-h3) font-extrabold leading-none">{s.name} stage</h3>
-                  <p className="mt-2 text-(length:--t-body) font-semibold">{s.classes}</p>
+              <li key={s.id} className={`grid grid-cols-1 items-end gap-x-4 sm:grid-cols-[1fr_auto] overflow-hidden rounded-[24px] p-6 pb-0 sm:p-7 sm:pb-0 md:p-9 md:pb-0 ${i === 0 ? "md:col-span-2" : ""} ${FILLS[i]}`}>
+                <div className="sm:pb-7 md:pb-9">
+                  <h3 className="font-display text-(length:--t-h3) font-extrabold uppercase leading-[1.05] tracking-[0.04em]">{s.name} <span className="whitespace-nowrap">stage</span></h3>
+                  <p className="mt-3 text-(length:--t-body) font-semibold"><Grades grades={s.grades} /></p>
                   <p className="mt-6 max-w-[34ch] text-(length:--t-body)">{s.text}</p>
                 </div>
-                <Img sizes="(min-width: 1024px) 25vw, 60vw" src={s.image} alt={s.alt} className="h-[180px] w-auto object-contain object-bottom sm:h-[260px]" loading="lazy" />
+                <Img sizes="(min-width: 1024px) 25vw, 60vw" src={s.image} alt={s.alt} className="mt-6 h-[170px] w-auto max-w-full justify-self-end object-contain object-bottom sm:mt-0 sm:h-[260px] sm:max-w-[46vw] md:max-w-[22vw]" loading="lazy" />
               </li>
             ))}
           </ul>
@@ -111,8 +112,13 @@ export default async function Academics() {
               <ul className="mt-5 grid grid-cols-2 gap-[10px] sm:grid-cols-3" data-reveal>
                 {SPORTS[k].map((s) => (
                   <li key={s.name}>
-                    <div className="aspect-[4/3] overflow-hidden rounded-[24px] bg-teal-dark">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-teal-dark">
                       <Img sizes="(min-width: 768px) 25vw, 50vw" src={s.image} alt={s.name} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
+                      {s.badge && (
+                        <p className="sport-seal" aria-label={s.badge.join(" ")}>
+                          {s.badge.map((t) => <span key={t}>{t}</span>)}
+                        </p>
+                      )}
                     </div>
                     <p className="mt-2 text-(length:--t-body) font-bold">{s.name}</p>
                   </li>
@@ -139,9 +145,12 @@ export default async function Academics() {
           </div>
           <ul className="mt-12 grid gap-[10px] md:grid-cols-2 lg:grid-cols-3" data-reveal>
             {ECA.map((g, i) => (
-              <li key={g.group} className={`flex min-h-[300px] flex-col justify-between gap-8 rounded-[24px] p-7 md:p-9 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""} ${["bg-saffron text-ink", "bg-teal-deep text-paper", "bg-saffron-light text-ink"][i]}`}>
-                <h3 className="font-display text-(length:--t-h3) font-extrabold leading-[1.05]">{g.group}</h3>
-                <ul className="space-y-1 text-(length:--t-lead) font-semibold">
+              <li key={g.group} className={`flex flex-col gap-6 rounded-[24px] p-3 pb-7 md:pb-9 ${["bg-saffron text-ink", "bg-teal-deep text-paper", "bg-saffron-light text-ink"][i]}`}>
+                <div className="aspect-[4/3] overflow-hidden rounded-[16px] bg-paper">
+                  <Img sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw" src={g.image} alt={`${g.group}: ${g.items.join(", ")}`} className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <h3 className="px-4 font-display text-(length:--t-h3) font-extrabold leading-[1.05] md:px-6">{g.group}</h3>
+                <ul className="space-y-1 px-4 text-(length:--t-lead) font-semibold md:px-6">
                   {g.items.map((n) => <li key={n}>{n}</li>)}
                 </ul>
               </li>

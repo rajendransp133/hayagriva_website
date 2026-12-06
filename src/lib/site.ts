@@ -16,6 +16,7 @@ export const SITE = {
   officeAddress:
     "1157, Ground Floor, Periyar Nagar, Rajagopalapuram, Pudukkottai – 622003",
   mapLink: "https://maps.app.goo.gl/aTQk3ok6y36hhLPz7",
+  officeMapLink: "https://maps.app.goo.gl/qRm2rQk8gHiJZCma9",
   mapEmbed:
     "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sKaikurichi,+Aranthangi+Road,+Pudukkottai+622303",
   quote: "From little learners to future leaders – a journey of excellence!",
@@ -23,7 +24,7 @@ export const SITE = {
   tagline: "Rooted in Values, Guided by Wisdom, Inspired by Excellence",
   motto: ["Aspire", "Rise", "Shine"],
   established: 2027,
-  hours: "9:00 a.m. – 3:30 p.m.",
+  hours: "9:00 a.m. – 3:30 p.m.", // LKG to Grade VIII (client doc said Pre.KG; school has no Pre-KG)
   ageCutoff: "31 July 2027",
 };
 
@@ -82,16 +83,19 @@ export const STAGES = [
   {
     id: "foundational",
     name: "Foundational",
-    classes: "LKG · UKG · Grade I · Grade II",
+    // Pre-KG is shown only here (the school runs it but does not advertise it); class finder/forms stay LKG+.
+    classes: "Pre-KG · LKG · UKG · Grade I · Grade II",
+    grades: ["Pre-KG", "LKG", "UKG", "Grade I", "Grade II"],
     members: ["LKG", "UKG", "Grade I", "Grade II"],
     text: "Guided by NCF-FS 2022, with play-based, activity-based, Montessori-inspired and experiential learning.",
-    image: "/media/prekg.webp",
-    alt: "Two young children in the yellow Hayagriva uniform with backpacks",
+    image: "/media/house-uniform-kids.webp",
+    alt: "Three children playing football in the blue, orange and red Hayagriva house T-shirts",
   },
   {
     id: "preparatory",
     name: "Preparatory",
     classes: "Grade III · IV · V",
+    grades: ["Grade III", "IV", "V"],
     members: ["Grade III", "Grade IV", "Grade V"],
     text: "The CBSE curriculum, guided by NCF and aligned with NEP 2020, with technology-enabled teaching and NCERT learning outcomes.",
     image: "/media/lav.webp",
@@ -101,6 +105,7 @@ export const STAGES = [
     id: "middle",
     name: "Middle",
     classes: "Grade VI · VII · VIII",
+    grades: ["Grade VI", "VII", "VIII"],
     members: ["Grade VI", "Grade VII", "Grade VIII"],
     text: "Hands-on learning in the composite science laboratory and the computer science laboratory, up to Grade VIII.",
     image: "/media/teens.webp",
@@ -177,14 +182,15 @@ export const CARE_BLOCKS = [
   { name: "A green & serene campus", text: "Nestled amidst lush greenery, our spacious campus blends the tranquillity of nature with modern facilities. With safety and well-being at its heart, children have the freedom to explore, discover and flourish.", image: "/media/campus.jpg", alt: "The Hayagriva campus at golden hour" },
 ];
 
-export const SPORTS = {
+export type Sport = { name: string; image: string; badge?: string[] };
+export const SPORTS: { outdoor: Sport[]; indoor: Sport[] } = {
   outdoor: [
     { name: "Football", image: "/media/football.jpg" },
     { name: "Volleyball", image: "/media/volleyball.jpg" },
     { name: "Basketball", image: "/media/basketball.jpg" },
     { name: "Cricket", image: "/media/cricket.jpg" },
     { name: "Kabaddi", image: "/media/kabaddi.jpg" },
-    { name: "Pickleball", image: "/media/pickleball.jpg" },
+    { name: "Pickleball", image: "/media/pickleball.jpg", badge: ["1st", "time in", "Pudukkottai"] },
     { name: "Athletics", image: "/media/athletics.jpg" },
     { name: "Archery", image: "/media/archery.jpg" },
     { name: "Skating", image: "/media/skating.jpg" },
@@ -200,9 +206,9 @@ export const SPORTS = {
 };
 
 export const ECA = [
-  { group: "Sports & skill development", items: ["Karate", "Silambam", "Skating", "Archery", "Chess"] },
-  { group: "Music & performing arts", items: ["Classical music", "Western music", "Classical dance", "Mridangam", "Drums", "Keyboard"] },
-  { group: "Creative arts", items: ["Art", "Craft"] },
+  { group: "Sports & skill development", image: "/media/eca-sports.jpg", items: ["Karate", "Silambam", "Skating", "Archery", "Chess"] },
+  { group: "Music & performing arts", image: "/media/eca-music.jpg", items: ["Classical music", "Western music", "Classical dance", "Mridangam", "Drums", "Keyboard"] },
+  { group: "Creative arts", image: "/media/eca-creative.jpg", items: ["Art", "Craft"] },
 ];
 
 export type Leader = { key: string; name: string; role: string; years?: number; line?: string; image: string };
@@ -212,9 +218,9 @@ export const LEADERS: Leader[] = [
     key: "chairman",
     name: "ARS. Subramanian",
     role: "Founder & Chairman",
-    years: 13,
+    years: 15,
     line: "years of experience in educational leadership and administration",
-    image: "/media/chairman.jpg",
+    image: "/media/leader-chairman.jpg",
   },
   {
     key: "president",
@@ -222,13 +228,7 @@ export const LEADERS: Leader[] = [
     role: "President",
     years: 15,
     line: "years of school leadership",
-    image: "/media/president.jpg",
-  },
-  {
-    key: "executive-director",
-    name: "SP. Ramu",
-    role: "Executive Director",
-    image: "/media/executive-director.jpg",
+    image: "/media/leader-president.jpg",
   },
   {
     // key stays "secretary": settings column secretary_message + image slot leader.secretary
@@ -239,10 +239,26 @@ export const LEADERS: Leader[] = [
     line: "years of academic experience",
     image: "/media/secretary-portrait.jpg",
   },
+  {
+    key: "executive-director",
+    name: "SP. Ramu",
+    role: "Executive Director",
+    image: "/media/leader-executive-director.jpg",
+  },
 ];
 
 // Pictures not owned by the school (stand-ins until the school uploads its own).
 export const CREDITS = [
+  {"what": "Extra-curricular collage: karate", "title": "Children's Karate tournament at Makerere University in Kampala.jpg", "creator": "Samson Ssemakadde", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Children%27s_Karate_tournament_at_Makerere_University_in_Kampala.jpg"},
+  {"what": "Extra-curricular collage: silambam", "title": "Silambam in tamilnadu.jpg", "creator": "SAHAYA RAJAN S", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Silambam_in_tamilnadu.jpg"},
+  {"what": "Extra-curricular collage: classical music", "title": "S.R Rajasree(Right) S.R Mahadeva Sarma(left).jpg", "creator": "SpinzySowmy", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:S.R_Rajasree(Right)_S.R_Mahadeva_Sarma(left).jpg"},
+  {"what": "Extra-curricular collage: western music", "title": "PTU Brillante Music Club Holiday Performance at Camp Humphreys (8790684).jp", "creator": "U.S. Army photo by Pfc. Michelle Lessard-Terry", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:PTU_Brillante_Music_Club_Holiday_Performance_at_Camp_Humphreys_(8790684).jpg"},
+  {"what": "Extra-curricular collage: classical dance", "title": "Bharatanatyam", "creator": "navyaspurthi", "license": "pdm", "page": "https://www.flickr.com/photos/157254655@N06/48011925571"},
+  {"what": "Extra-curricular collage: mridangam", "title": "Mridangam transparent.png", "creator": "Unknown", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mridangam_transparent.png"},
+  {"what": "Extra-curricular collage: drums", "title": "OutsideBRX-15.JPG", "creator": "Original uploader and author was TommySalamiiiiii at en.wikipedia", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:OutsideBRX-15.JPG"},
+  {"what": "Extra-curricular collage: keyboard", "title": "Keyboard practice (Unsplash).jpg", "creator": "João Silas joaosilas", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Keyboard_practice_(Unsplash).jpg"},
+  {"what": "Extra-curricular collage: art", "title": "Children decorate a paper tiaras during the Military Child Education Coalit", "creator": "Cpl. Sarah Wolff", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Children_decorate_a_paper_tiaras_during_the_Military_Child_Education_Coalition%27s,_Tell_Me_a_Story_event,_in_the_Warrior_Hope_and_Care_Center_at_Camp_Pendleton_Calif.,_April_30,_2013_130430-M-LD192-121.jpg"},
+  {"what": "Extra-curricular collage: craft", "title": "A girl and the paper parrot (7217684794).jpg", "creator": "U.S. Fish and Wildlife Service Southeast Region", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:A_girl_and_the_paper_parrot_(7217684794).jpg"},
   {"what": "Sports: pickleball", "title": "Harry B. Anderson Tennis Center - Pickleball Courts 1-3.jpg", "creator": "GA Kevin", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_1-3.jpg"},
   {"what": "Sports: kabaddi", "title": "Kabaddi Tournament, Ramakrishna Mission, Coimbatore (2)", "creator": "Belur Math, Howrah", "license": "pdm", "page": "https://www.flickr.com/photos/112254964@N05/24581506517"},
   {"what": "Sports: cricket", "title": "U S service members play cricket and softball with local nationals (9077131", "creator": "U.S. Air Force photo by Staff Sgt. Nash Truitt", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:U_S_service_members_play_cricket_and_softball_with_local_nationals_(9077131).jpg"},

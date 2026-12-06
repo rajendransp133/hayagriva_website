@@ -1,7 +1,7 @@
 // Every picture on the public pages, as a named slot the admin can replace (/admin/images).
 // The page text is fixed in code; the pictures are not. Replacements live in the `site_images` table
 // (key → url); a slot with no row shows its original picture below.
-import { CARE_BLOCKS, FACILITY_GROUPS, FEATURES, LEADERS, SPORTS, STAGES } from "./site";
+import { CARE_BLOCKS, ECA, FACILITY_GROUPS, FEATURES, LEADERS, SPORTS, STAGES } from "./site";
 
 export type Slot = { key: string; page: string; label: string; src: string; note?: string };
 /** Replacements from the database, key → url. */
@@ -47,6 +47,7 @@ export const IMAGE_SLOTS: Slot[] = [
   { key: "academics.early", page: "Academics", label: "Early years", src: "/media/classroom.jpg" },
   { key: "academics.wellness", page: "Academics", label: "Morning wellness", src: "/media/campus-wide.jpg" },
   ...[...SPORTS.outdoor, ...SPORTS.indoor].map((s) => ({ key: `sport.${slug(s.name)}`, page: "Academics", label: `Sports · ${s.name}`, src: s.image })),
+  ...ECA.map((g) => ({ key: `eca.${slug(g.group)}`, page: "Academics", label: `Extra-curricular · ${g.group} (collage)`, src: g.image })),
 
   // ── Facilities
   { key: "facilities.hero", page: "Facilities", label: "Top picture", src: "/media/campus-front.jpg" },
@@ -84,6 +85,7 @@ export function lists(p: Pics) {
     LEADERS: LEADERS.map((l) => ({ ...l, image: pic(p, `leader.${l.key}`) })),
     FACILITY_GROUPS: FACILITY_GROUPS.map((g) => ({ ...g, items: g.items.map((f) => (f.image ? { ...f, image: pic(p, `facility.${slug(f.name)}`) } : f)) })),
     CARE_BLOCKS: CARE_BLOCKS.map((b, i) => ({ ...b, image: pic(p, `care.${i + 1}`) })),
+    ECA: ECA.map((g) => ({ ...g, image: pic(p, `eca.${slug(g.group)}`) })),
     SPORTS: {
       ...SPORTS,
       outdoor: SPORTS.outdoor.map((s) => ({ ...s, image: pic(p, `sport.${slug(s.name)}`) })),

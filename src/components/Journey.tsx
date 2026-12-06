@@ -4,6 +4,7 @@ import Img from "@/components/Img";
 import Link from "next/link";
 import { useState } from "react";
 import { CLASSES, CLASS_MIN_AGE, STAGES as BASE_STAGES } from "@/lib/site";
+import Grades from "@/components/Grades";
 import type { Background } from "@/lib/types";
 import type { Mode } from "@/lib/mode";
 import Backdrop from "./Backdrop";
@@ -99,19 +100,19 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
                 className="acc-sliver-label text-left"
                 onClick={() => setOpen(i)}
               >
-                {s.name} <span className="font-normal opacity-90">· {s.classes}</span>
+                <span className="uppercase tracking-[0.06em]">{s.name}</span> <span className="font-normal opacity-90">· {s.classes}</span>
               </button>
               <div id={`stage-${s.id}`} role="tabpanel" className="acc-body">
                 <div className="flex h-full">
-                  <div className="flex w-full flex-col justify-between gap-6 p-6 md:w-[55%] md:p-9">
+                  <div className="flex w-full flex-col justify-between gap-6 p-6 md:w-[45%] md:p-9">
                     <div>
-                      <h3 className="font-display text-(length:--t-h3) font-extrabold leading-none">{s.name}</h3>
-                      <p className="mt-2 text-(length:--t-body) font-semibold">{s.classes}</p>
+                      <h3 className="font-display text-(length:--t-h3) font-extrabold uppercase leading-none tracking-[0.04em]">{s.name}</h3>
+                      <p className="mt-3 text-(length:--t-body) font-semibold"><Grades grades={s.grades} /></p>
                     </div>
                     <p className="max-w-[36ch] text-(length:--t-body)">{s.text}</p>
                   </div>
-                  <div className="relative hidden w-[45%] md:block">
-                    <Img sizes="(min-width: 1024px) 25vw, 60vw" src={s.image} alt={s.alt} className="hop absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain" style={{ animationDelay: `${i * 0.4}s` }} loading="lazy" />
+                  <div className="relative hidden w-[55%] md:block">
+                    <Img sizes="(min-width: 1024px) 25vw, 60vw" src={s.image} alt={s.alt} className="hop absolute bottom-0 left-1/2 h-[92%] w-[96%] -translate-x-1/2 object-contain object-bottom" style={{ animationDelay: `${i * 0.4}s` }} loading="lazy" />
                   </div>
                 </div>
               </div>
@@ -120,7 +121,7 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
         </div>
         <noscript>
           <ul className="mt-6 space-y-2">
-            {STAGES.map((s) => <li key={s.id}><strong>{s.name}</strong> ({s.classes}): {s.text}</li>)}
+            {STAGES.map((s) => <li key={s.id}><strong className="uppercase">{s.name}</strong> ({s.classes}): {s.text}</li>)}
           </ul>
         </noscript>
       </div>

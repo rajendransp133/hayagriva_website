@@ -33,6 +33,7 @@ export default async function Contact() {
               <h2 className="font-display text-(length:--t-h3) font-bold leading-tight">Admission office</h2>
               <p className="mt-3 text-(length:--t-body)">{s.office_address}</p>
               {s.office_hours && <p className="mt-1 text-(length:--t-body)">{s.office_hours}</p>}
+              <a href={SITE.officeMapLink} target="_blank" rel="noopener" className="link mt-4 inline-block text-(length:--t-body) font-semibold">Directions in Google Maps</a>
             </div>
             <div className="rounded-[24px] bg-teal-light p-7 text-teal-deep">
               <h2 className="font-display text-(length:--t-h3) font-bold leading-tight">Phone & email</h2>

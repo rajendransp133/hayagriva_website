@@ -74,12 +74,12 @@ export default async function Home() {
         </div>
         <div className="absolute inset-x-0 bottom-[clamp(40px,7svh,64px)] z-[1] wrap text-center text-paper">
           <p className="mx-auto max-w-[30ch] text-(length:--t-lead) leading-snug text-white sm:max-w-[44ch]">
-            A CBSE school in Kaikurichi, Pudukkottai, for LKG to Grade VIII.{" "}
-            {mode.open ? `Now enrolling for ${mode.year}.` : "Rooted in values, guided by wisdom, inspired by excellence."}
+            A CBSE school in <span className="whitespace-nowrap">Kaikurichi, Pudukkottai</span><br />
+            from LKG to Grade VIII
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {mode.open ? (
-              <Link href="#enquire" className="btn">Enquire for {mode.year}</Link>
+              <Link href="#enquire" className="btn">Enroll for {mode.year}</Link>
             ) : (
               <>
                 <Link href="/about" className="btn">About the school</Link>

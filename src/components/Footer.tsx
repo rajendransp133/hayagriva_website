@@ -47,13 +47,14 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
         <div className="flex flex-col rounded-[24px] bg-saffron p-6 text-ink sm:p-8">
           <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">School campus</h2>
           <p className="mt-4 text-(length:--t-body) leading-[1.5]">{settings.school_address}</p>
-          <p className="mt-2 text-(length:--t-body)">School hours {SITE.hours}</p>
+          <p className="mt-2 text-(length:--t-body)">School hours (LKG to Grade VIII) <span className="whitespace-nowrap">{SITE.hours}</span></p>
           <a href={SITE.mapLink} target="_blank" rel="noopener" className="link mt-auto inline-block pt-6 text-(length:--t-body) font-bold">Open in Google Maps</a>
         </div>
         <div className="flex flex-col rounded-[24px] bg-teal-light p-6 text-teal-deep sm:p-8">
           <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">Admission office</h2>
           <p className="mt-4 text-(length:--t-body) leading-[1.5]">{settings.office_address}</p>
           {settings.office_hours && <p className="mt-2 text-(length:--t-body)">{settings.office_hours}</p>}
+          <a href={SITE.officeMapLink} target="_blank" rel="noopener" className="link mt-3 inline-block text-(length:--t-body) font-bold">Open in Google Maps</a>
           <a className="link mt-auto inline-block break-all pt-6 text-(length:--t-body) font-bold" href={`mailto:${settings.email}`}>{settings.email}</a>
         </div>
         <nav aria-label="Footer" className="rounded-[24px] bg-teal p-6 sm:p-8 md:col-span-2 lg:col-span-1">

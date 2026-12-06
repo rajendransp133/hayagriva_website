@@ -5,6 +5,7 @@ import EnquireSection from "@/components/EnquireSection";
 import Banners from "@/components/Banners";
 import { getBackgrounds, getBanners, getMode, getPics, getSettings } from "@/lib/data";
 import { pic } from "@/lib/images";
+import { SITE } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const mode = await getMode();
@@ -55,6 +56,7 @@ export default async function Admissions() {
               <h3 className="text-(length:--t-card) font-bold">Admission office</h3>
               <p className="mt-2 text-(length:--t-body)">{s.office_address}</p>
               {s.office_hours && <p className="mt-1 text-(length:--t-body)">{s.office_hours}</p>}
+              <a href={SITE.officeMapLink} target="_blank" rel="noopener" className="link mt-3 block text-(length:--t-body) font-semibold">Admission office in Google Maps</a>
               <a className="link mt-3 inline-block text-(length:--t-card) font-bold" href={"tel:" + s.phone.replace(/[^\d+]/g, "")}>{s.phone}</a>
             </div>
           </div>
