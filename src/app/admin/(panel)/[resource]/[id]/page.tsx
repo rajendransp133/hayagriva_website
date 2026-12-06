@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getResource } from "@/lib/admin/resources";
 import ResourceForm from "@/components/admin/ResourceForm";
+import SubmitButton from "@/components/admin/SubmitButton";
 import { deleteItem, saveItem } from "../../../actions";
 
 export default async function Edit({ params }: { params: Promise<{ resource: string; id: string }> }) {
@@ -24,7 +25,7 @@ export default async function Edit({ params }: { params: Promise<{ resource: str
       {id !== "new" && (
         <form action={deleteItem.bind(null, res.key, id)} className="mt-10 border-t border-[#e4dcc2] pt-6">
           <p className="text-[14px]">Deleting removes this {res.singular} from the website for good. To hide it for now, untick “Show on website” instead.</p>
-          <button className="mt-3 h-10 rounded-[10px] border border-[#b3261e] px-4 font-semibold text-[#b3261e] hover:bg-[#fbeceb]">Delete {res.singular}</button>
+          <SubmitButton pendingLabel="Deleting…" className="mt-3 h-10 rounded-[10px] border border-[#b3261e] px-4 font-semibold text-[#b3261e] hover:bg-[#fbeceb]">Delete {res.singular}</SubmitButton>
         </form>
       )}
     </div>

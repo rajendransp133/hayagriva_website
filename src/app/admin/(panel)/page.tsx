@@ -7,12 +7,12 @@ import { getMode } from "@/lib/data";
 
 export default async function Overview() {
   const { supabase } = await requireAdmin();
-  const [{ data: fresh, count: newCount }, ...counts] = await Promise.all([
+  const [mode, { data: fresh, count: newCount }, ...counts] = await Promise.all([
+    getMode(),
     supabase.from("enquiries").select("*", { count: "exact" }).eq("status", "new").order("created_at", { ascending: false }).limit(5),
     ...RESOURCES.map((r) => supabase.from(r.table).select("id", { count: "exact", head: true })),
   ]);
   const enquiries = (fresh ?? []) as Enquiry[];
-  const mode = await getMode();
   return (
     <div className="max-w-[1100px]">
       <h1 className="text-[24px] font-bold">Overview</h1>

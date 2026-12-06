@@ -20,8 +20,9 @@ export async function middleware(req: NextRequest) {
       },
     },
   });
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user && !open) return NextResponse.redirect(new URL("/admin/login", req.url));
+  // Verifies the token locally (ES256 keys) and refreshes it when it has expired; no Auth server call per click.
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims?.sub && !open) return NextResponse.redirect(new URL("/admin/login", req.url));
   return res;
 }
 

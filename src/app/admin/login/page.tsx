@@ -20,7 +20,6 @@ function LoginForm() {
     setBusy(false);
     if (error) return setError("Email or password is wrong.");
     router.replace("/admin");
-    router.refresh();
   }
 
   return (

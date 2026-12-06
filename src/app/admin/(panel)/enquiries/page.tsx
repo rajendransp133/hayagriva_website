@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/admin/SubmitButton";
 import { requireAdmin } from "@/lib/admin/auth";
 import { setEnquiryStatus } from "../../actions";
 import type { Enquiry } from "@/lib/types";
@@ -54,7 +55,7 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
                       <select name="status" defaultValue={e.status} className="h-9 rounded-[8px] border border-[#d9d0b3] bg-white px-2">
                         {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                       </select>
-                      <button className="h-9 rounded-[8px] bg-teal px-3 font-semibold text-white hover:bg-teal-dark">Set</button>
+                      <SubmitButton pendingLabel="Saving…" className="h-9 rounded-[8px] bg-teal px-3 font-semibold text-white hover:bg-teal-dark">Set</SubmitButton>
                     </form>
                   </td>
                 </tr>

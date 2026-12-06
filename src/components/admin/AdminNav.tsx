@@ -1,6 +1,12 @@
 "use client";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
+
+/** Small spinner beside a menu item from the moment it is clicked until its screen shows. */
+function Pending() {
+  const { pending } = useLinkStatus();
+  return pending ? <span className="ml-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-teal/30 border-t-teal align-[-1px]" aria-hidden="true" /> : null;
+}
 
 export default function AdminNav({ links }: { links: { href: string; label: string }[] }) {
   const path = usePathname();
@@ -16,6 +22,7 @@ export default function AdminNav({ links }: { links: { href: string; label: stri
             className={`block shrink-0 whitespace-nowrap rounded-[8px] px-3 py-2 text-[14px] ${active ? "bg-[#f1ecdc] font-bold text-teal-deep" : "hover:bg-[#f7f3e6]"}`}
           >
             {l.label}
+            <Pending />
           </Link>
         );
       })}

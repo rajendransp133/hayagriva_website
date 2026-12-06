@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { RESOURCES } from "@/lib/admin/resources";
 import { signOut } from "../actions";
 import AdminNav from "@/components/admin/AdminNav";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ export default async function Panel({ children }: { children: React.ReactNode })
           <p className="truncate" title={user.email}>{user.email}</p>
           <div className="mt-2 flex gap-4">
             <Link href="/" target="_blank" className="link">View website</Link>
-            <form action={signOut}><button className="link">Sign out</button></form>
+            <form action={signOut}><SubmitButton pendingLabel="Signing out…" className="link">Sign out</SubmitButton></form>
           </div>
         </div>
       </aside>
