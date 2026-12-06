@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE } from "@/lib/site";
 import { getPics } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next";
@@ -7,8 +7,9 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { seo } from "@/lib/seo";
 import "./globals.css";
 
-const garamond = EB_Garamond({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-garamond", display: "swap" });
-const opensans = Open_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-opensans", display: "swap" });
+// Self-hosted (Latin subset of the OFL variable fonts) so builds never depend on fetching Google Fonts.
+const garamond = localFont({ src: "./fonts/EBGaramond-var.woff2", weight: "400 800", variable: "--font-garamond", display: "swap" });
+const opensans = localFont({ src: "./fonts/OpenSans-var.woff2", weight: "300 800", variable: "--font-opensans", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const pics = await getPics();
