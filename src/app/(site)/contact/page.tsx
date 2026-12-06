@@ -26,18 +26,18 @@ export default async function Contact() {
           <div className="col-span-12 grid gap-8 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1" data-reveal>
             <div className="rounded-[24px] bg-saffron p-7">
               <h2 className="font-display text-(length:--t-h3) font-bold leading-tight">School campus</h2>
-              <p className="mt-3 text-[18px]">{s.school_address}</p>
-              <a href={SITE.mapLink} target="_blank" rel="noopener" className="link mt-4 inline-block text-[18px] font-semibold">Directions in Google Maps</a>
+              <p className="mt-3 text-(length:--t-body)">{s.school_address}</p>
+              <a href={SITE.mapLink} target="_blank" rel="noopener" className="link mt-4 inline-block text-(length:--t-body) font-semibold">Directions in Google Maps</a>
             </div>
             <div className="rounded-[24px] bg-saffron-light p-7">
               <h2 className="font-display text-(length:--t-h3) font-bold leading-tight">Admission office</h2>
-              <p className="mt-3 text-[18px]">{s.office_address}</p>
-              {s.office_hours && <p className="mt-1 text-[18px]">{s.office_hours}</p>}
+              <p className="mt-3 text-(length:--t-body)">{s.office_address}</p>
+              {s.office_hours && <p className="mt-1 text-(length:--t-body)">{s.office_hours}</p>}
             </div>
             <div className="rounded-[24px] bg-teal-light p-7 text-teal-deep">
               <h2 className="font-display text-(length:--t-h3) font-bold leading-tight">Phone & email</h2>
-              <a href={tel} className="link mt-3 block text-[22px] font-bold">{s.phone}</a>
-              <a href={`mailto:${s.email}`} className="link mt-1 block text-[18px]">{s.email}</a>
+              <a href={tel} className="link mt-3 block text-(length:--t-card) font-bold">{s.phone}</a>
+              <a href={`mailto:${s.email}`} className="link mt-1 block text-(length:--t-body)">{s.email}</a>
             </div>
           </div>
           <div className="col-span-12 min-h-[420px] overflow-hidden rounded-[24px] bg-teal-light lg:col-span-7" data-reveal>
@@ -54,7 +54,7 @@ export default async function Contact() {
                 <div className="aspect-[4/5] overflow-hidden rounded-[24px]">
                   <Img sizes="(min-width: 768px) 25vw, 50vw" src={src} alt={cap} className={`h-full w-full object-cover ${cls}`} loading="lazy" />
                 </div>
-                <p className="mt-2 text-[16px] font-semibold">{cap}</p>
+                <p className="mt-2 text-(length:--t-small) font-semibold">{cap}</p>
               </li>
             ))}
           </ul>
@@ -64,7 +64,7 @@ export default async function Contact() {
       <section id="enquire" data-hdr="saffron" className="chapter scroll-mt-[76px] bg-saffron">
         <div className="wrap">
           <h2 className="t-h2 max-w-[16ch]" data-reveal>Send us a message</h2>
-          <p className="mt-4 max-w-[52ch] text-[18px]">For admissions, visits or anything else.</p>
+          <p className="mt-4 max-w-[52ch] text-(length:--t-body)">For admissions, visits or anything else.</p>
           <div className="mt-10"><EnquiryForm full year={mode.open ? mode.year : null} /></div>
         </div>
       </section>

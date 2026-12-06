@@ -33,7 +33,7 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
           <p className="mt-6 max-w-[34ch] font-display text-(length:--t-lead) leading-snug">{SITE.tagline}</p>
         </div>
         <div className="lg:col-span-6 lg:text-right">
-          <p className="text-[18px] font-semibold text-saffron-light">{mode.open ? `Admissions ${mode.year} · call or WhatsApp` : "Call or WhatsApp the school office"}</p>
+          <p className="text-(length:--t-body) font-semibold text-saffron-light">{mode.open ? `Admissions ${mode.year} · call or WhatsApp` : "Call or WhatsApp the school office"}</p>
           <a href={tel} className="mt-1 block whitespace-nowrap font-display text-(length:--t-h2) font-extrabold leading-[1.05] hover:text-saffron-light">{settings.phone}</a>
           <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
             <a href={tel} className="btn">Call now</a>
@@ -46,19 +46,19 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
       <div className="wrap grid gap-[10px] pb-14 md:grid-cols-2 lg:grid-cols-3 lg:pb-20">
         <div className="flex flex-col rounded-[24px] bg-saffron p-6 text-ink sm:p-8">
           <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">School campus</h2>
-          <p className="mt-4 text-[18px] leading-[1.5]">{settings.school_address}</p>
-          <p className="mt-2 text-[18px]">School hours {SITE.hours}</p>
-          <a href={SITE.mapLink} target="_blank" rel="noopener" className="link mt-auto inline-block pt-6 text-[18px] font-bold">Open in Google Maps</a>
+          <p className="mt-4 text-(length:--t-body) leading-[1.5]">{settings.school_address}</p>
+          <p className="mt-2 text-(length:--t-body)">School hours {SITE.hours}</p>
+          <a href={SITE.mapLink} target="_blank" rel="noopener" className="link mt-auto inline-block pt-6 text-(length:--t-body) font-bold">Open in Google Maps</a>
         </div>
         <div className="flex flex-col rounded-[24px] bg-teal-light p-6 text-teal-deep sm:p-8">
           <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">Admission office</h2>
-          <p className="mt-4 text-[18px] leading-[1.5]">{settings.office_address}</p>
-          {settings.office_hours && <p className="mt-2 text-[18px]">{settings.office_hours}</p>}
-          <a className="link mt-auto inline-block break-all pt-6 text-[18px] font-bold" href={`mailto:${settings.email}`}>{settings.email}</a>
+          <p className="mt-4 text-(length:--t-body) leading-[1.5]">{settings.office_address}</p>
+          {settings.office_hours && <p className="mt-2 text-(length:--t-body)">{settings.office_hours}</p>}
+          <a className="link mt-auto inline-block break-all pt-6 text-(length:--t-body) font-bold" href={`mailto:${settings.email}`}>{settings.email}</a>
         </div>
         <nav aria-label="Footer" className="rounded-[24px] bg-teal p-6 sm:p-8 md:col-span-2 lg:col-span-1">
           <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">Explore</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[16px] md:grid-cols-3 lg:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-(length:--t-small) md:grid-cols-3 lg:grid-cols-2">
             {LINKS.map(([label, href]) => (
               <li key={href}>
                 <Link href={href} className="inline-block py-0.5 hover:text-saffron-light hover:underline underline-offset-4">{label}</Link>
@@ -69,7 +69,7 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
       </div>
 
       {/* bottom bar */}
-      <div className="bg-[#002a30] pb-24 pt-5 text-[16px] sm:pb-5">
+      <div className="bg-[#002a30] pb-24 pt-5 text-(length:--t-small) sm:pb-5">
         <div className="wrap flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <p className="font-semibold tracking-[0.04em] text-saffron-light">MATA · PITA · GURU · DEIVAM</p>
           <p>© {new Date().getFullYear()} Hayagriva International School, Kaikurichi, Pudukkottai · CBSE</p>

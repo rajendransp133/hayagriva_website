@@ -29,7 +29,7 @@ export default async function Videos() {
               </div>
               <div className="flex flex-col justify-end p-6 sm:p-9">
                 <h2 className="t-h2">Videos will appear here</h2>
-                <p className="mt-4 text-[18px]">Videos from the school will be posted here. Until then, you are welcome to visit the campus.</p>
+                <p className="mt-4 text-(length:--t-body)">Videos from the school will be posted here. Until then, you are welcome to visit the campus.</p>
                 <Link href="/admissions#enquire" className="btn mt-6 self-start">Book a campus visit</Link>
               </div>
             </div>
@@ -40,8 +40,8 @@ export default async function Videos() {
                 {videos.map((v) => (
                   <li key={v.id}>
                     <VideoEmbed {...v} />
-                    <h3 className="mt-4 text-[22px] font-bold">{v.title}</h3>
-                    {v.date && <p className="text-[16px]">{fmtDate(v.date)}</p>}
+                    <h3 className="mt-4 text-(length:--t-card) font-bold">{v.title}</h3>
+                    {v.date && <p className="text-(length:--t-small)">{fmtDate(v.date)}</p>}
                   </li>
                 ))}
               </ul>

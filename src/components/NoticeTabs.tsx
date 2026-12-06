@@ -24,30 +24,30 @@ export default function NoticeTabs({ tabs }: { tabs: Tab[] }) {
               active === i ? "bg-saffron text-ink" : "bg-teal-dark text-paper hover:bg-teal-mid"
             }`}
           >
-            <span className="text-[16px] font-bold leading-[1.3] sm:text-[18px]">{t.label}</span>
-            <span className="text-[16px] leading-[1.3]">{t.count}</span>
+            <span className="text-(length:--t-small) font-bold leading-[1.3] sm:text-(length:--t-body)">{t.label}</span>
+            <span className="text-(length:--t-small) leading-[1.3]">{t.count}</span>
           </button>
         ))}
       </div>
       <div id={`panel-${tab.key}`} role="tabpanel" aria-labelledby={`tab-${tab.key}`}>
         {tab.bands.length === 0 ? (
-          <p className="rounded-[18px] bg-teal-dark p-6 text-[18px]">Nothing here yet. Check back soon.</p>
+          <p className="rounded-[18px] bg-teal-dark p-6 text-(length:--t-body)">Nothing here yet. Check back soon.</p>
         ) : (
           <ul className="grid gap-1">
             {tab.bands.map((b, i) => (
               <li key={b.id} className={`flex flex-col gap-2 rounded-[18px] px-5 py-4 md:grid md:min-h-[84px] md:grid-cols-[150px_1fr_auto] md:items-center md:gap-x-6 md:gap-y-1 ${i % 2 ? "bg-teal-dark" : "bg-teal-deep"}`}>
                 {/* Phone: date and day on one line. Desktop: day under the date in its own column. */}
-                <span className="tabular text-[16px] leading-[1.35] md:text-[18px]">
+                <span className="tabular text-(length:--t-small) leading-[1.35] md:text-(length:--t-body)">
                   <span className="font-bold text-saffron-light">{b.date}</span>
                   <span className="text-paper md:hidden"> · </span>
-                  <span className="text-paper md:block md:text-[16px]">{b.day}</span>
+                  <span className="text-paper md:block md:text-(length:--t-small)">{b.day}</span>
                 </span>
                 <span className="grid gap-1">
-                  <span className="text-[18px] font-semibold leading-[1.35]">{b.title}</span>
-                  {b.note && <span className="line-clamp-2 text-[16px] leading-[1.35] text-paper/85 md:line-clamp-1">{b.note}</span>}
+                  <span className="text-(length:--t-body) font-semibold leading-[1.35]">{b.title}</span>
+                  {b.note && <span className="line-clamp-2 text-(length:--t-small) leading-[1.35] text-paper/85 md:line-clamp-1">{b.note}</span>}
                 </span>
                 {b.href && (
-                  <Link href={b.href} className="link self-start text-[16px] font-semibold leading-[1.35] md:justify-self-end md:self-center">
+                  <Link href={b.href} className="link self-start text-(length:--t-small) font-semibold leading-[1.35] md:justify-self-end md:self-center">
                     {b.action ?? "Open"}
                   </Link>
                 )}
@@ -55,7 +55,7 @@ export default function NoticeTabs({ tabs }: { tabs: Tab[] }) {
             ))}
           </ul>
         )}
-        <Link href={tab.more} className="link mt-6 inline-block text-[16px] font-semibold">See all {tab.label.toLowerCase()}</Link>
+        <Link href={tab.more} className="link mt-6 inline-block text-(length:--t-small) font-semibold">See all {tab.label.toLowerCase()}</Link>
       </div>
     </div>
   );

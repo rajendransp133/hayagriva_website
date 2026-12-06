@@ -30,7 +30,7 @@ export default async function Events() {
       <section data-hdr="paper" className="chapter isolate bg-paper">
         <Backdrop color="#fbf6e1" pattern="teal" />
         <div className="wrap">
-          {groups.length === 0 && <p className="text-[18px]">Events will be listed here soon.</p>}
+          {groups.length === 0 && <p className="text-(length:--t-body)">Events will be listed here soon.</p>}
           {groups.map((g) => (
             <div key={g.label} className="mb-16 last:mb-0">
               <h2 className="t-h2 text-teal-deep" data-reveal>{g.label}</h2>
@@ -39,18 +39,18 @@ export default async function Events() {
                   <li key={e.id}>
                     <Link href={`/events/${e.slug}`} className="lift group block h-full">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-t-[24px] bg-saffron-light">
-                        <span className={`absolute left-3 top-3 z-[1] rounded-full px-3 py-1 text-[16px] font-bold ${e.date >= today ? "bg-saffron text-ink" : "bg-paper text-teal-deep"}`}>{e.date >= today ? "Upcoming" : "Past"}</span>
+                        <span className={`absolute left-3 top-3 z-[1] rounded-full px-3 py-1 text-(length:--t-small) font-bold ${e.date >= today ? "bg-saffron text-ink" : "bg-paper text-teal-deep"}`}>{e.date >= today ? "Upcoming" : "Past"}</span>
                         {e.cover_url && (
                           <Img sizes="(min-width: 768px) 33vw, 100vw" src={e.cover_url} alt={e.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
                         )}
                       </div>
                       <div className={`rounded-b-[24px] p-5 ${FILLS[i % 3]}`}>
-                        <p className="tabular flex flex-wrap justify-between gap-2 text-[16px] font-semibold">
+                        <p className="tabular flex flex-wrap justify-between gap-2 text-(length:--t-small) font-semibold">
                           <span>{fmtDate(e.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</span>
                           {e.place && <span>{e.place}</span>}
                         </p>
-                        <h3 className="mt-2 text-[22px] font-bold leading-snug">{e.title}</h3>
-                        {e.summary && <p className="mt-1 text-[16px]">{e.summary}</p>}
+                        <h3 className="mt-2 text-(length:--t-card) font-bold leading-snug">{e.title}</h3>
+                        {e.summary && <p className="mt-1 text-(length:--t-small)">{e.summary}</p>}
                       </div>
                     </Link>
                   </li>

@@ -8,7 +8,7 @@ export default function NotFound() {
     <section data-hdr="saffron" className="grid min-h-[70svh] place-items-center bg-saffron px-6 text-center">
       <div>
         <h1 className="t-display !text-(length:--t-hero)">Lost?</h1>
-        <p className="mt-4 text-[18px]">That page has galloped away.</p>
+        <p className="mt-4 text-(length:--t-body)">That page has galloped away.</p>
         <Link href="/" className="btn btn-ink mt-8">Back to home</Link>
       </div>
     </section>

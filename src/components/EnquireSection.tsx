@@ -25,7 +25,7 @@ export default async function EnquireSection({ title, text, full = false, bg, ye
       </div>
       <div className="wrap mt-[72px]" data-reveal>
         <h2 id="enquire-title" className="t-h2 relative max-w-[16ch] text-teal-deep">{title}<Doodle name="plane" className="-right-20 top-0 hidden h-16 w-16 text-teal-deep md:block" /></h2>
-        <p className="mt-4 max-w-[52ch] text-[18px]">{text}</p>
+        <p className="mt-4 max-w-[52ch] text-(length:--t-body)">{text}</p>
         <div className="mt-10">
           <EnquiryForm full={full} year={year} />
         </div>

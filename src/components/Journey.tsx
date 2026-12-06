@@ -51,7 +51,7 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
         <div className="grid12 gap-y-8" data-reveal>
           <h2 className="t-h2 col-span-12 text-teal-deep lg:col-span-5">Pre-KG to Grade VIII, one campus</h2>
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <p className="text-[18px]">
+            <p className="text-(length:--t-body)">
               {mode.open
                 ? <>Three stages, one CBSE curriculum. Enter your child&apos;s date of birth to see the class they join in the {mode.year} year, based on age on {mode.cutoff}.</>
                 : <>Three stages, one CBSE curriculum, from the first day of Pre-KG to Grade VIII, all on one campus.</>}
@@ -65,26 +65,26 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
                 min="2010-01-01"
                 max="2026-12-31"
                 onChange={(e) => onDob(e.target.value)}
-                className="h-[56px] rounded-full bg-saffron-pale px-6 text-[18px] font-semibold text-ink outline-none focus:bg-saffron-light"
+                className="h-[52px] rounded-full bg-saffron-pale px-6 text-(length:--t-body) font-semibold text-ink outline-none focus:bg-saffron-light"
               />
             </label>
-            <div aria-live="polite" className="mt-4 min-h-[56px]">
+            <div aria-live="polite" className="mt-4 empty:mt-0 sm:min-h-[56px]">
               {result?.cls ? (
-                <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[18px]">
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-(length:--t-body)">
                   <span>
                     {result.note} <strong className="font-display text-(length:--t-h3) text-teal">Joins {result.cls}</strong>
                   </span>
                   <Link href={`/?class=${encodeURIComponent(result.cls)}#enquire`} className="btn">Enquire for {result.cls}</Link>
                 </p>
               ) : (
-                result?.note && <p className="text-[18px]">{result.note}</p>
+                result?.note && <p className="text-(length:--t-body)">{result.note}</p>
               )}
             </div>
             </>)}
           </div>
         </div>
 
-        <div className="acc mt-14" role="tablist" aria-label="School stages">
+        <div className="acc mt-10 md:mt-14" role="tablist" aria-label="School stages">
           {STAGES.map((s, i) => (
             <div
               key={s.id}
@@ -106,9 +106,9 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
                   <div className="flex w-full flex-col justify-between gap-6 p-6 md:w-[55%] md:p-9">
                     <div>
                       <h3 className="font-display text-(length:--t-h3) font-extrabold leading-none">{s.name}</h3>
-                      <p className="mt-2 text-[18px] font-semibold">{s.classes}</p>
+                      <p className="mt-2 text-(length:--t-body) font-semibold">{s.classes}</p>
                     </div>
-                    <p className="max-w-[36ch] text-[18px]">{s.text}</p>
+                    <p className="max-w-[36ch] text-(length:--t-body)">{s.text}</p>
                   </div>
                   <div className="relative hidden w-[45%] md:block">
                     <Img sizes="(min-width: 1024px) 25vw, 60vw" src={s.image} alt={s.alt} className="hop absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain" style={{ animationDelay: `${i * 0.4}s` }} loading="lazy" />

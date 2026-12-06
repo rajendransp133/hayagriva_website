@@ -90,11 +90,11 @@ export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
   return (
     <header ref={ref} className="site-header sticky top-0 z-50">
       <div className="wrap flex h-[68px] items-center justify-between gap-3 sm:h-[76px] sm:gap-6">
-        <Link href="/" className="flex items-center gap-3" aria-label="Hayagriva International School, home">
-          <Image src={logo} alt="" width={48} height={48} className="h-10 w-10 sm:h-12 sm:w-12" priority />
-          <span className="whitespace-nowrap font-display text-[22px] font-bold leading-[1.02]">
+        <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="Hayagriva International School, home">
+          <Image src={logo} alt="" width={48} height={48} className="h-9 w-9 shrink-0 sm:h-12 sm:w-12" priority />
+          <span className="whitespace-nowrap font-display text-[20px] font-bold leading-[1.02] sm:text-[22px]">
             Hayagriva
-            <span className="hidden text-[16px] font-semibold min-[420px]:block">International School</span>
+            <span className="hidden text-(length:--t-small) font-semibold sm:block">International School</span>
           </span>
         </Link>
 
@@ -104,7 +104,7 @@ export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
               <div key={item.label} className="relative" onMouseEnter={() => setOpen(item.label)}>
                 <button
                   type="button"
-                  className={`flex items-center gap-1 rounded-full px-3 py-2 text-[16px] font-semibold hover:underline underline-offset-4 decoration-2 ${item.children.some((c) => c.href === pathname) ? "underline" : ""}`}
+                  className={`flex items-center gap-1 rounded-full px-3 py-2 text-(length:--t-small) font-semibold hover:underline underline-offset-4 decoration-2 ${item.children.some((c) => c.href === pathname) ? "underline" : ""}`}
                   aria-expanded={open === item.label}
                   onClick={() => setOpen(open === item.label ? null : item.label)}
                 >
@@ -118,7 +118,7 @@ export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
                     <ul className="min-w-[280px] whitespace-nowrap rounded-[20px] bg-paper p-2 text-teal-deep shadow-[0_18px_40px_rgba(0,52,59,0.22)]">
                       {item.children.map((c) => (
                         <li key={c.href}>
-                          <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined} className={`block rounded-[14px] px-4 py-3 text-[16px] font-semibold hover:bg-saffron-pale ${pathname === c.href ? "bg-saffron-pale" : ""}`}>
+                          <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined} className={`block rounded-[14px] px-4 py-3 text-(length:--t-small) font-semibold hover:bg-saffron-pale ${pathname === c.href ? "bg-saffron-pale" : ""}`}>
                             {c.label}
                           </Link>
                         </li>
@@ -128,7 +128,7 @@ export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
                 )}
               </div>
             ) : (
-              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={`rounded-full px-3 py-2 text-[16px] font-semibold hover:underline underline-offset-4 decoration-2 ${pathname === item.href ? "underline" : ""}`}>
+              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={`rounded-full px-3 py-2 text-(length:--t-small) font-semibold hover:underline underline-offset-4 decoration-2 ${pathname === item.href ? "underline" : ""}`}>
                 {item.label}
               </Link>
             ),
@@ -136,11 +136,11 @@ export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
           <Link href={cta.href} className="btn ml-3">{cta.long}</Link>
         </nav>
 
-        <div className="flex items-center gap-2 xl:hidden">
-          <Link href={cta.href} className="btn !hidden !min-h-[44px] !px-4 text-[16px] min-[360px]:!inline-flex">{cta.short}</Link>
-          <button type="button" onClick={() => setDrawer(true)} className="flex h-[44px] items-center gap-2 rounded-full px-3 text-[16px] font-bold ring-2 ring-current" aria-expanded={drawer} aria-controls="drawer">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:hidden">
+          <Link href={cta.href} className="btn !hidden !min-h-[42px] !px-3.5 !text-[15px] min-[340px]:!inline-flex sm:!min-h-[44px] sm:!px-4 sm:!text-[16px]">{cta.short}</Link>
+          <button type="button" onClick={() => setDrawer(true)} className="flex h-[42px] items-center gap-2 rounded-full px-3 text-[15px] font-bold ring-2 ring-current sm:h-[44px] sm:text-[16px]" aria-expanded={drawer} aria-controls="drawer">
             <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2h16M1 7h16M1 12h10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
-            Menu
+            <span className="max-[389px]:sr-only">Menu</span>
           </button>
         </div>
       </div>
@@ -152,7 +152,7 @@ export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
               <Image src={logo} alt="" width={48} height={48} className="h-10 w-10 sm:h-12 sm:w-12" />
               <span className="whitespace-nowrap font-display text-[22px] font-bold leading-[1.02] text-teal-deep">
                 Hayagriva
-                <span className="block text-[16px] font-semibold">International School</span>
+                <span className="block text-(length:--t-small) font-semibold">International School</span>
               </span>
             </Link>
             <button type="button" onClick={() => setDrawer(false)} aria-label="Close menu" className="grid h-12 w-12 place-items-center rounded-full bg-teal-deep text-paper">
@@ -184,7 +184,7 @@ export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
                 <a href={SITE.phoneHref} className="btn btn-ink w-full">Call</a>
                 <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" className="btn w-full">WhatsApp</a>
               </div>
-              <p className="mt-4 text-center text-[16px]">
+              <p className="mt-4 text-center text-(length:--t-small)">
                 <a href={SITE.phoneHref} className="font-semibold">{SITE.phone}</a> · Kaikurichi, Pudukkottai
               </p>
             </div>

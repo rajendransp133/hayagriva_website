@@ -31,7 +31,23 @@
   --t-statement: var(--t-h3);
   --t-body: 18px;
   --t-small: 16px;
+  --t-card: 22px; /* card and box titles */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Phones: one step smaller across the whole scale (user: home looked crowded, type too big). */
+@media (max-width: 639px) {
+  :root {
+    --gap: 52px;
+    --t-display: clamp(48px, 14vw, 64px);
+    --t-hero: clamp(36px, 10.5vw, 46px);
+    --t-h2: clamp(29px, 8.4vw, 36px);
+    --t-h3: clamp(20px, 5.4vw, 24px);
+    --t-lead: 17px;
+    --t-card: 18px;
+    --t-body: 16px;
+    --t-small: 15px;
+  }
 }
 
 html {

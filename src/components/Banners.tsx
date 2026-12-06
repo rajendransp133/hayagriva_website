@@ -23,7 +23,7 @@ export default function Banners({ banners }: { banners: Banner[] }) {
         {banners.length > 1 && (
           <>
             <button type="button" className="btn btn-paper" onClick={() => setI((i - 1 + banners.length) % banners.length)}>Previous</button>
-            <span className="tabular text-[18px]">{i + 1} / {banners.length}</span>
+            <span className="tabular text-(length:--t-body)">{i + 1} / {banners.length}</span>
             <button type="button" className="btn btn-paper" onClick={() => setI((i + 1) % banners.length)}>Next</button>
           </>
         )}

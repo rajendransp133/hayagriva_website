@@ -37,8 +37,8 @@ export default async function Academics() {
               <li key={s.id} className={`grid grid-cols-[1fr_auto] items-end gap-4 overflow-hidden rounded-[24px] p-6 pb-0 sm:p-7 sm:pb-0 md:p-9 md:pb-0 ${i === 0 ? "md:col-span-2" : ""} ${FILLS[i]}`}>
                 <div className="pb-7 md:pb-9">
                   <h3 className="font-display text-(length:--t-h3) font-extrabold leading-none">{s.name} stage</h3>
-                  <p className="mt-2 text-[18px] font-semibold">{s.classes}</p>
-                  <p className="mt-6 max-w-[34ch] text-[18px]">{s.text}</p>
+                  <p className="mt-2 text-(length:--t-body) font-semibold">{s.classes}</p>
+                  <p className="mt-6 max-w-[34ch] text-(length:--t-body)">{s.text}</p>
                 </div>
                 <Img sizes="(min-width: 1024px) 25vw, 60vw" src={s.image} alt={s.alt} className="h-[180px] w-auto object-contain object-bottom sm:h-[260px]" loading="lazy" />
               </li>
@@ -52,9 +52,9 @@ export default async function Academics() {
           <div className="col-span-12 lg:col-span-6" data-reveal>
             <h2 className="t-h2">Early years, a joyful beginning</h2>
             <p className="mt-6 text-(length:--t-lead) leading-[1.5]">Our Nursery and Kindergarten programme follows NCF-FS 2022, with play-based, activity-based, Montessori-inspired and experiential learning.</p>
-            <p className="mt-4 text-[18px] leading-[1.55]">Through storytelling, rhymes, music, movement, art and purposeful play, children explore, discover and learn at their own pace, growing in confidence, independence, cooperation and environmental awareness.</p>
+            <p className="mt-4 text-(length:--t-body) leading-[1.55]">Through storytelling, rhymes, music, movement, art and purposeful play, children explore, discover and learn at their own pace, growing in confidence, independence, cooperation and environmental awareness.</p>
             <ul className="mt-8 flex flex-wrap gap-[10px]">
-              {EARLY.map((e) => <li key={e} className="rounded-full bg-paper px-4 py-2 text-[16px] font-bold">{e}</li>)}
+              {EARLY.map((e) => <li key={e} className="rounded-full bg-paper px-4 py-2 text-(length:--t-small) font-bold">{e}</li>)}
             </ul>
           </div>
           <div className="col-span-12 overflow-hidden rounded-[24px] lg:col-span-5 lg:col-start-8" data-reveal>
@@ -70,8 +70,8 @@ export default async function Academics() {
           <ul className="col-span-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-8" data-reveal>
             {ACADEMIC_FOCUS.map(([h, t]) => (
               <li key={h}>
-                <h3 className="text-[22px] font-bold">{h}</h3>
-                <p className="mt-1 text-[18px]">{t}</p>
+                <h3 className="text-(length:--t-card) font-bold">{h}</h3>
+                <p className="mt-1 text-(length:--t-body)">{t}</p>
               </li>
             ))}
           </ul>
@@ -85,12 +85,12 @@ export default async function Academics() {
           </div>
           <div className="col-span-12 md:col-span-6 md:col-start-7" data-reveal>
             <h2 className="t-h2">Morning wellness &amp; value education</h2>
-            <p className="mt-6 text-[18px] leading-[1.55]">Every school day begins with a morning prayer, then a structured wellness programme of Yoga and Brain Gym, for physical well-being, concentration and emotional balance.</p>
+            <p className="mt-6 text-(length:--t-body) leading-[1.55]">Every school day begins with a morning prayer, then a structured wellness programme of Yoga and Brain Gym, for physical well-being, concentration and emotional balance.</p>
             <ul className="mt-8 grid gap-[10px] sm:grid-cols-3">
               {[["Prayer", "Every morning"], ["Yoga & Brain Gym", "Every morning"], ["Shloka class", "Every Tuesday"]].map(([h, t]) => (
                 <li key={h} className="rounded-[20px] bg-teal p-5">
                   <p className="text-(length:--t-lead) font-bold text-saffron-light">{h}</p>
-                  <p className="mt-1 text-[16px]">{t}</p>
+                  <p className="mt-1 text-(length:--t-small)">{t}</p>
                 </li>
               ))}
             </ul>
@@ -103,7 +103,7 @@ export default async function Academics() {
         <div className="wrap">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
             <h2 className="t-h2">Sports &amp; physical education</h2>
-            <p className="max-w-[40ch] text-[18px]">Our sports programme promotes physical fitness, teamwork, resilience and sportsmanship.</p>
+            <p className="max-w-[40ch] text-(length:--t-body)">Our sports programme promotes physical fitness, teamwork, resilience and sportsmanship.</p>
           </div>
           {(["outdoor", "indoor"] as const).map((k) => (
             <div key={k} className="mt-12">
@@ -114,13 +114,13 @@ export default async function Academics() {
                     <div className="aspect-[4/3] overflow-hidden rounded-[24px] bg-teal-dark">
                       <Img sizes="(min-width: 768px) 25vw, 50vw" src={s.image} alt={s.name} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
                     </div>
-                    <p className="mt-2 text-[18px] font-bold">{s.name}</p>
+                    <p className="mt-2 text-(length:--t-body) font-bold">{s.name}</p>
                   </li>
                 ))}
               </ul>
               <ul className="mt-5 flex flex-wrap gap-[10px]" aria-label={`More ${k} games`}>
                 {SPORTS[k === "outdoor" ? "outdoorMore" : "indoorMore"].map((n) => (
-                  <li key={n} className="rounded-full bg-saffron px-5 py-2 text-[18px] font-bold text-ink">{n}</li>
+                  <li key={n} className="rounded-full bg-saffron px-5 py-2 text-(length:--t-body) font-bold text-ink">{n}</li>
                 ))}
               </ul>
             </div>
@@ -140,7 +140,7 @@ export default async function Academics() {
         <div className="wrap">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
             <h2 className="t-h2 text-teal-deep">Extra-curricular activities</h2>
-            <p className="max-w-[44ch] text-[18px]">A diverse range of activities helps students discover their interests, nurture their talents and express their creativity.</p>
+            <p className="max-w-[44ch] text-(length:--t-body)">A diverse range of activities helps students discover their interests, nurture their talents and express their creativity.</p>
           </div>
           <ul className="mt-12 grid gap-[10px] md:grid-cols-2 lg:grid-cols-3" data-reveal>
             {ECA.map((g, i) => (

@@ -33,7 +33,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <div className="wrap grid12 gap-y-12">
           <div className="col-span-12 lg:col-span-8" data-reveal>
             {e.summary && <p className="text-(length:--t-lead) font-semibold leading-snug">{e.summary}</p>}
-            {e.body && <p className="mt-4 whitespace-pre-line text-[18px]">{e.body}</p>}
+            {e.body && <p className="mt-4 whitespace-pre-line text-(length:--t-body)">{e.body}</p>}
           </div>
           {e.photos && e.photos.length > 0 && (
             <div className="col-span-12">

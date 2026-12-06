@@ -99,7 +99,7 @@ export default async function Home() {
               {[0, 1].map((k) => (
                 <ul key={k} className="flex shrink-0" aria-hidden={k === 1}>
                   {ticker.map((n) => (
-                    <li key={n.id} className="flex items-center whitespace-nowrap px-8 text-[18px]">
+                    <li key={n.id} className="flex items-center whitespace-nowrap px-8 text-(length:--t-body)">
                       <span className="mr-3 inline-block h-3 w-3 rounded-full bg-saffron" />
                       <Link href="/notices" className="hover:underline">{n.title}</Link>
                     </li>
@@ -115,7 +115,7 @@ export default async function Home() {
           </div>
           <div className="mt-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <h2 id="campus-title" className="t-h2">Our green campus</h2>
-            <p className="max-w-[46ch] text-[18px] text-white">
+            <p className="max-w-[46ch] text-(length:--t-body) text-white">
               Kaikurichi, Pudukkottai – 622303. A spacious campus nestled amidst lush greenery.{" "}
               <a href={SITE.mapLink} target="_blank" rel="noopener" className="link font-semibold">Open in Google Maps</a>
             </p>
@@ -128,13 +128,13 @@ export default async function Home() {
         <Backdrop bg={bg["home-intro"]} color="#fbf6e1" pattern="teal" />
         <div className="wrap">
           <div className="grid12 rounded-[24px] bg-saffron-pale" data-reveal>
-            <div className="col-span-12 p-6 md:col-span-5 md:p-10">
+            <div className="col-span-12 p-5 sm:p-6 md:col-span-5 md:p-10">
               <h2 id="intro-title" className="t-h2 text-teal-deep">About us</h2>
-              <p className="mt-5 font-display text-(length:--t-h3) font-bold leading-[1.15] text-teal-deep">{SITE.tagline}</p>
-              <p className="mt-4 text-[16px] font-semibold text-teal">{SITE.values.join(" · ")}</p>
-              <p className="mt-1 text-[16px] font-semibold text-teal">{SITE.motto.join(" · ")}</p>
+              <p className="mt-3 font-display text-(length:--t-h3) sm:mt-5 font-bold leading-[1.15] text-teal-deep">{SITE.tagline}</p>
+              <p className="mt-4 text-(length:--t-small) font-semibold text-teal">{SITE.values.join(" · ")}</p>
+              <p className="mt-1 text-(length:--t-small) font-semibold text-teal">{SITE.motto.join(" · ")}</p>
             </div>
-            <div className="col-span-12 space-y-4 p-6 pt-0 text-(length:--t-lead) leading-[1.45] md:col-span-7 md:p-10">
+            <div className="col-span-12 space-y-4 p-5 pt-0 text-(length:--t-lead) leading-[1.5] sm:p-6 sm:pt-0 md:col-span-7 md:p-10">
               {settings.about_text.split(/\n\s*\n/).filter(Boolean).slice(0, 2).map((p, i) => <p key={i}>{p}</p>)}
               <Link href="/about" className="link inline-block font-semibold text-teal-deep">More about us, our vision and values</Link>
             </div>
@@ -148,7 +148,7 @@ export default async function Home() {
         <div className="wrap grid12 gap-y-10">
           <div className="col-span-12 lg:col-span-3" data-reveal>
             <h2 id="features-title" className="t-h2 relative">What every child gets</h2>
-            <ul className="mt-8 space-y-2 text-[18px] font-semibold">
+            <ul className="mt-8 space-y-2 text-(length:--t-body) font-semibold">
               {MORE_FEATURES.map((f) => (
                 <li key={f} className="flex items-center gap-3"><span className="h-3 w-3 shrink-0 rounded-full bg-teal-deep" />{f}</li>
               ))}
@@ -160,8 +160,8 @@ export default async function Home() {
                 <div className={`overflow-hidden rounded-[24px] ${f.wide ? "aspect-[8/5]" : "aspect-[4/5]"} ${["bg-teal-deep", "bg-paper", "bg-saffron-light"][i % 3]}`}>
                   <Img sizes="(min-width: 1024px) 25vw, 50vw" src={f.image} alt={f.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
                 </div>
-                <h3 className="mt-3 text-[18px] font-bold leading-tight sm:text-[22px]">{f.name}</h3>
-                <p className="mt-1 text-[16px]">{f.fact}</p>
+                <h3 className="mt-3 text-(length:--t-body) font-bold leading-tight sm:text-(length:--t-card)">{f.name}</h3>
+                <p className="mt-1 text-(length:--t-small)">{f.fact}</p>
               </li>
             ))}
           </ul>
@@ -179,17 +179,17 @@ export default async function Home() {
             <h2 id="leaders-title" className="t-h2 relative max-w-[14ch] text-teal-deep">Led by experience</h2>
             <Link href="/about" className="btn btn-ink self-start md:self-auto">About us</Link>
           </div>
-          <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-8">
+          <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-8">
             {LEADERS.map((l) => (
-              <article key={l.key} className="grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-end gap-5" data-reveal>
+              <article key={l.key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-end gap-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:gap-5" data-reveal>
                 <div className="aspect-[4/5] overflow-hidden rounded-[24px] bg-paper">
                   <Img sizes="(min-width: 768px) 20vw, 45vw" src={l.image} alt={`${l.name}, ${l.role}`} loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div>
                   <p className="font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-teal text-(length:--t-display)">{l.years}</p>
-                  <p className="mt-2 text-[18px] font-semibold">{l.line}</p>
-                  <h3 className="mt-5 font-display text-(length:--t-h3) font-bold leading-tight text-teal-deep">{l.name}</h3>
-                  <p className="text-[16px]">{l.role}</p>
+                  <p className="mt-2 text-(length:--t-body) font-semibold leading-[1.35]">{l.line}</p>
+                  <h3 className="mt-3 font-display text-(length:--t-h3) sm:mt-5 font-bold leading-tight text-teal-deep">{l.name}</h3>
+                  <p className="text-(length:--t-small)">{l.role}</p>
                 </div>
               </article>
             ))}
@@ -203,7 +203,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <h2 id="gallery-title" className="t-h2 relative text-teal-deep">Life at Hayagriva<Doodle name="squiggle" className="-bottom-10 left-0 h-10 w-28 text-saffron" /></h2>
-            <Link href="/gallery" className="link text-[18px] font-semibold">All albums</Link>
+            <Link href="/gallery" className="link text-(length:--t-body) font-semibold">All albums</Link>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4" data-reveal>
             {albums.map((a, i) => <AlbumTile key={a.id} album={a} i={i} />)}

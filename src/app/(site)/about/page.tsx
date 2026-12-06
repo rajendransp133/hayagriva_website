@@ -39,7 +39,7 @@ export default async function About() {
         <div className="wrap grid12 gap-y-10">
           <div className="col-span-12 lg:col-span-4" data-reveal>
             <h2 className="t-h2 text-teal-deep">About us</h2>
-            <p className="mt-4 text-[18px] font-semibold">Established {SITE.established} · CBSE Curriculum</p>
+            <p className="mt-4 text-(length:--t-body) font-semibold">Established {SITE.established} · CBSE Curriculum</p>
           </div>
           <div className="col-span-12 space-y-6 text-(length:--t-lead) leading-[1.5] lg:col-span-7 lg:col-start-6" data-reveal>
             {paras.map((p, i) => <p key={i}>{p}</p>)}
@@ -62,16 +62,16 @@ export default async function About() {
         <div className="wrap grid12 gap-y-12">
           <div className="col-span-12 lg:col-span-4" data-reveal>
             <h2 id="values-title" className="t-h2">Our values</h2>
-            <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.55]">Our values embody the essence of Hayagriva, drawing on timeless principles that shape our character and guide our lives.</p>
-            <p className="mt-4 max-w-[38ch] text-[18px] font-semibold leading-[1.55]">These values form the roots of our character and the foundation of our educational journey.</p>
+            <p className="mt-6 max-w-[38ch] text-(length:--t-body) leading-[1.55]">Our values embody the essence of Hayagriva, drawing on timeless principles that shape our character and guide our lives.</p>
+            <p className="mt-4 max-w-[38ch] text-(length:--t-body) font-semibold leading-[1.55]">These values form the roots of our character and the foundation of our educational journey.</p>
           </div>
           <ol className="col-span-12 grid gap-[10px] sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4 lg:items-end" data-reveal>
             {VALUES.map((v) => (
               <li key={v.word} className={`flex min-h-[220px] flex-col justify-between gap-8 rounded-[24px] p-6 ${v.h} ${v.cls}`}>
                 <p className="font-display text-(length:--t-h3) font-extrabold leading-none">{v.word}</p>
                 <div>
-                  <p className="text-[22px] font-bold">{v.meaning}</p>
-                  <p className="mt-2 text-[16px] leading-[1.45]">{v.text}</p>
+                  <p className="text-(length:--t-card) font-bold">{v.meaning}</p>
+                  <p className="mt-2 text-(length:--t-small) leading-[1.45]">{v.text}</p>
                 </div>
               </li>
             ))}
@@ -88,7 +88,7 @@ export default async function About() {
               {MOTTO.map(([w, t], i) => (
                 <li key={w} className={`px-6 py-7 text-center md:py-9 ${i ? "border-t-4 border-teal-deep md:border-l-4 md:border-t-0" : ""}`}>
                   <p className="font-display text-(length:--t-hero) font-extrabold uppercase leading-none tracking-[0.02em]">{w}</p>
-                  <p className="mt-3 text-[18px] leading-[1.4] text-ink md:hidden">{t}</p>
+                  <p className="mt-3 text-(length:--t-body) leading-[1.4] text-ink md:hidden">{t}</p>
                 </li>
               ))}
             </ol>
@@ -116,7 +116,7 @@ export default async function About() {
           </div>
           <ul className="col-span-12 flex flex-wrap content-start gap-[10px] lg:col-span-6 lg:col-start-7" data-reveal>
             {CHARACTER.map((c) => (
-              <li key={c} className="rounded-full bg-teal-deep px-5 py-3 text-[18px] font-bold text-paper">{c}</li>
+              <li key={c} className="rounded-full bg-teal-deep px-5 py-3 text-(length:--t-body) font-bold text-paper">{c}</li>
             ))}
           </ul>
         </div>
@@ -129,8 +129,8 @@ export default async function About() {
           </div>
           <div className="col-span-12 md:col-span-5 md:col-start-8" data-reveal>
             <h2 className="t-h2 text-teal-deep">Experienced &amp; dedicated faculty</h2>
-            <p className="mt-6 text-[18px] leading-[1.55]">Qualified, experienced and passionate educators from across India bring diverse expertise and innovative teaching to the classroom. They are mentors, guides and facilitators, giving individual attention in a safe, supportive and child-friendly environment.</p>
-            <p className="mt-4 text-[18px] leading-[1.55]">Student-centred teaching, interactive methods and continuous professional development help them meet every child&apos;s needs and inspire curiosity and exploration.</p>
+            <p className="mt-6 text-(length:--t-body) leading-[1.55]">Qualified, experienced and passionate educators from across India bring diverse expertise and innovative teaching to the classroom. They are mentors, guides and facilitators, giving individual attention in a safe, supportive and child-friendly environment.</p>
+            <p className="mt-4 text-(length:--t-body) leading-[1.55]">Student-centred teaching, interactive methods and continuous professional development help them meet every child&apos;s needs and inspire curiosity and exploration.</p>
           </div>
         </div>
       </section>
@@ -147,7 +147,7 @@ export default async function About() {
               <h2 className="t-h2 text-teal-deep">{l.role}&apos;s message</h2>
               <blockquote className="mt-8 text-(length:--t-lead) leading-[1.55]">“{messages[l.key as keyof typeof messages]}”</blockquote>
               <p className="mt-8 font-display text-(length:--t-h3) font-bold text-teal-deep">{l.name}</p>
-              <p className="text-[18px]">{l.role} · {l.years} {l.line}</p>
+              <p className="text-(length:--t-body)">{l.role} · {l.years} {l.line}</p>
             </div>
           </div>
         </section>
@@ -160,7 +160,7 @@ export default async function About() {
           </div>
           <div className="col-span-12 lg:col-span-4" data-reveal>
             <h2 className="t-h2">Visit the campus</h2>
-            <p className="mt-4 text-[18px]">{SITE.schoolAddress}</p>
+            <p className="mt-4 text-(length:--t-body)">{SITE.schoolAddress}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/admissions#enquire" className="btn">Book a visit</Link>
               <a href={SITE.mapLink} target="_blank" rel="noopener" className="btn btn-paper">Directions</a>

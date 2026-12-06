@@ -50,7 +50,7 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
 
   if (state?.ok) {
     return (
-      <div role="status" className="rounded-[24px] bg-paper p-8 text-[22px] font-semibold text-teal-deep">
+      <div role="status" className="rounded-[24px] bg-paper p-8 text-(length:--t-card) font-semibold text-teal-deep">
         {state.message}
       </div>
     );
@@ -59,21 +59,21 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
   const cellBase = `flex h-full flex-col justify-center gap-0.5 rounded-[18px] px-5 py-2.5 transition-colors focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 ${saffron ? "focus-within:outline-teal-deep" : "focus-within:outline-saffron-light"} ${saffron ? "bg-saffron-light text-ink focus-within:bg-paper" : "bg-teal-dark text-paper focus-within:bg-teal-mid"}`;
   const invalid = saffron ? "ring-[3px] ring-[#8a1c1c]" : "ring-[3px] ring-saffron-light";
   const errText = saffron ? "text-[#8a1c1c]" : "text-saffron-light";
-  const inputCls = "cell-input w-full bg-transparent text-[18px] font-semibold outline-none placeholder:font-normal placeholder:opacity-70";
+  const inputCls = "cell-input w-full bg-transparent text-(length:--t-body) font-semibold outline-none placeholder:font-normal placeholder:opacity-70";
 
   const cell = (k: Field, label: string, required: boolean, control: React.ReactNode, extra = "") => {
     const e = err(k);
     return (
       <div className={extra}>
         <label className={`${cellBase} min-h-[72px] md:min-h-[88px] ${e ? invalid : ""}`}>
-          <span className="text-[16px] font-semibold">
+          <span className="text-(length:--t-small) font-semibold">
             {label}
             {required ? <span aria-hidden="true"> *</span> : <span className="font-normal"> (optional)</span>}
           </span>
           {control}
         </label>
         {e && (
-          <p id={`${uid}-${k}-err`} className={`mt-1.5 flex items-start gap-1.5 px-1 text-[16px] font-semibold ${errText}`}>
+          <p id={`${uid}-${k}-err`} className={`mt-1.5 flex items-start gap-1.5 px-1 text-(length:--t-small) font-semibold ${errText}`}>
             <svg viewBox="0 0 16 16" className="mt-[3px] h-4 w-4 shrink-0" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor" /><path d="M8 4v5M8 11.2v.6" stroke={saffron ? "#fde7a6" : "#00444d"} strokeWidth="1.8" strokeLinecap="round" /></svg>
             {e}
           </p>
@@ -108,7 +108,7 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
         <button
           type="submit"
           disabled={pending}
-          className={`min-h-[72px] rounded-[18px] text-[18px] font-bold transition-[transform,background-color] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:col-span-2 md:min-h-[88px] lg:col-span-1 ${saffron ? "bg-ink text-paper hover:bg-teal-deep" : "bg-saffron text-ink hover:bg-saffron-light"}`}
+          className={`min-h-[72px] rounded-[18px] text-(length:--t-body) font-bold transition-[transform,background-color] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:col-span-2 md:min-h-[88px] lg:col-span-1 ${saffron ? "bg-ink text-paper hover:bg-teal-deep" : "bg-saffron text-ink hover:bg-saffron-light"}`}
         >
           {pending ? "Sending…" : "Send enquiry"}
         </button>
@@ -119,7 +119,7 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
           {cell("message", "Your area, or a question", false, <input {...a11y("message")} autoComplete="off" className={inputCls} />)}
         </div>
       )}
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-[16px]">
+      <div className="flex flex-wrap gap-x-6 gap-y-1 text-(length:--t-small)">
         <p aria-hidden="true">* required</p>
         <p role="alert" className={`font-semibold ${errText}`}>{state && !state.ok ? state.message : null}</p>
         <p>Or call <a className="link inline-block py-0.5" href="tel:+918122623546">+91 81226 23546</a></p>

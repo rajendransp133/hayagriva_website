@@ -31,15 +31,15 @@ export default async function Facilities() {
                 <div className={`overflow-hidden rounded-[24px] bg-saffron-pale ${i === 0 ? "aspect-[16/9] sm:aspect-[2/1]" : wideEnd ? "aspect-[4/3] lg:aspect-[8/3]" : "aspect-[4/3]"}`}>
                   <Img sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" src={f.image} alt={f.name} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
                 </div>
-                <h3 className="mt-4 text-[22px] font-bold">{f.name}</h3>
-                <p className="mt-1 text-[18px]">{f.text}</p>
+                <h3 className="mt-4 text-(length:--t-card) font-bold">{f.name}</h3>
+                <p className="mt-1 text-(length:--t-body)">{f.text}</p>
               </li>
               );
             })}
             {noPic.map((f) => (
               <li key={f.name} className="flex flex-col justify-end rounded-[24px] bg-saffron p-7 sm:col-span-2 lg:col-span-1">
                 <p className="font-display text-(length:--t-h3) font-extrabold leading-[1.05]">{f.name}</p>
-                <p className="mt-3 text-[18px]">{f.text}</p>
+                <p className="mt-3 text-(length:--t-body)">{f.text}</p>
               </li>
             ))}
           </ul>
@@ -60,7 +60,7 @@ export default async function Facilities() {
             {care.items.map((f, i) => (
               <li key={f.name} className={`flex flex-col justify-end rounded-[24px] p-7 md:p-9 ${["bg-teal", "bg-saffron text-ink", "bg-teal-mid"][i % 3]}`}>
                 <h3 className={`font-display text-(length:--t-h3) font-extrabold leading-[1.05] ${i % 3 === 1 ? "text-teal-deep" : "text-saffron-light"}`}>{f.name}</h3>
-                <p className="mt-3 text-[18px]">{f.text}</p>
+                <p className="mt-3 text-(length:--t-body)">{f.text}</p>
               </li>
             ))}
           </ul>
@@ -79,8 +79,8 @@ export default async function Facilities() {
               <li key={f.name} className="overflow-hidden rounded-[24px] bg-paper">
                 <Img sizes="(min-width: 768px) 33vw, 100vw" src={f.image} alt={f.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />
                 <div className="p-6">
-                  <h3 className="text-[22px] font-bold">{f.name}</h3>
-                  <p className="mt-1 text-[18px]">{f.text}</p>
+                  <h3 className="text-(length:--t-card) font-bold">{f.name}</h3>
+                  <p className="mt-1 text-(length:--t-body)">{f.text}</p>
                 </div>
               </li>
             ))}

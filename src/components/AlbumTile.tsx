@@ -18,9 +18,9 @@ export default function AlbumTile({ album }: { album: Album; i?: number }) {
         />
       </div>
       <div className="flex flex-1 flex-col justify-between gap-2 rounded-b-[24px] bg-teal-deep px-4 py-3 text-paper">
-        <p className="text-[18px] font-bold leading-[1.25]">{album.title}</p>
+        <p className="text-(length:--t-body) font-bold leading-[1.25]">{album.title}</p>
         {/* One line of facts, separated by dots, so every tile's strip reads the same way. */}
-        <p className="tabular text-[16px] leading-[1.35] text-paper/90">
+        <p className="tabular text-(length:--t-small) leading-[1.35] text-paper/90">
           <span className="hidden sm:inline">{KIND[album.category]} · </span>
           {album.photos.length} {album.photos.length === 1 ? "photo" : "photos"}
           <span className="hidden lg:inline"> · {fmtDate(album.date, { month: "short", year: "numeric" })}</span>

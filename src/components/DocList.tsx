@@ -3,7 +3,7 @@ import { fmtDate } from "@/lib/format";
 
 /** Banded list of documents/links, grouped by category when present. */
 export default function DocList({ docs, empty = "Documents will be published here soon." }: { docs: Doc[]; empty?: string }) {
-  if (docs.length === 0) return <p className="rounded-[18px] bg-saffron-pale p-6 text-[18px]">{empty}</p>;
+  if (docs.length === 0) return <p className="rounded-[18px] bg-saffron-pale p-6 text-(length:--t-body)">{empty}</p>;
   const groups = new Map<string, Doc[]>();
   for (const d of docs) {
     const k = d.category || "";
@@ -20,9 +20,9 @@ export default function DocList({ docs, empty = "Documents will be published her
               return (
                 <li key={d.id} className={`grid items-center gap-x-6 gap-y-2 rounded-[18px] px-5 py-4 md:grid-cols-[1fr_auto] ${i % 2 ? "bg-saffron-pale" : "bg-[#f6eccb]"}`}>
                   <div>
-                    <p className="text-[18px] font-semibold leading-snug">{d.title}</p>
+                    <p className="text-(length:--t-body) font-semibold leading-snug">{d.title}</p>
                     {(d.description || d.date) && (
-                      <p className="mt-0.5 text-[16px]">{[d.date && fmtDate(d.date), d.description].filter(Boolean).join(" · ")}</p>
+                      <p className="mt-0.5 text-(length:--t-small)">{[d.date && fmtDate(d.date), d.description].filter(Boolean).join(" · ")}</p>
                     )}
                   </div>
                   {href ? (
@@ -31,7 +31,7 @@ export default function DocList({ docs, empty = "Documents will be published her
                       {d.file_url && <a href={d.file_url} download className="btn !min-h-[42px]">Download</a>}
                     </div>
                   ) : (
-                    <span className="text-[16px] font-semibold text-teal">To be uploaded</span>
+                    <span className="text-(length:--t-small) font-semibold text-teal">To be uploaded</span>
                   )}
                 </li>
               );

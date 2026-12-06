@@ -92,7 +92,7 @@ export default function LogoIntro() {
         <button
           type="button"
           onClick={replay}
-          className="absolute right-[var(--m)] top-3 rounded-full bg-teal-deep px-4 py-2 text-[16px] font-bold text-paper hover:bg-teal"
+          className="absolute right-[var(--m)] top-3 rounded-full bg-teal-deep px-4 py-2 text-(length:--t-small) font-bold text-paper hover:bg-teal"
         >
           Replay
         </button>
