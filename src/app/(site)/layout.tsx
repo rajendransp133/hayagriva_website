@@ -13,6 +13,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const logo = pic(pics, "brand.logo");
   const mode = modeFrom(settings);
   // Structured data for Google (School + WebSite). Uses the same facts as the page footer.
+  // Google Business Profile, Facebook, Instagram, YouTube… (admin → Settings, one link per line).
+  const sameAs = (settings.social_links ?? "").split(/\s+/).filter((u) => /^https?:\/\//.test(u));
   const abs = (u: string) => (u.startsWith("http") ? u : SITE.url + u);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -25,14 +27,17 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         url: SITE.url,
         logo: abs("/icon-512.png"),
         image: abs(pic(pics, "brand.share")),
-        description: `CBSE school in Kaikurichi, Pudukkottai for ${SITE.classes}. ${SITE.tagline}.`,
+        description: `English-medium CBSE school in Kaikurichi, Pudukkottai, Tamil Nadu for ${SITE.classes}. ${SITE.tagline}.`,
+        keywords: "CBSE school in Pudukkottai, English medium school, LKG admission, primary school, middle school, Kaikurichi, Aranthangi Road",
+        knowsLanguage: ["en", "ta"],
         slogan: SITE.motto.join(" · "),
         foundingDate: String(SITE.established),
         telephone: settings.phone,
         email: settings.email,
         hasMap: SITE.mapLink,
         address: { "@type": "PostalAddress", streetAddress: "Aranthangi Road, Kaikurichi", addressLocality: "Pudukkottai", postalCode: "622303", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-        areaServed: { "@type": "City", name: "Pudukkottai" },
+        areaServed: ["Pudukkottai", "Kaikurichi", "Aranthangi", "Alangudi", "Thirumayam", "Gandarvakottai", "Karambakudi"].map((name) => ({ "@type": "Place", name })),
+        ...(sameAs.length ? { sameAs } : {}),
         contactPoint: [{ "@type": "ContactPoint", contactType: "admissions", telephone: settings.phone, email: settings.email, availableLanguage: ["English", "Tamil"], areaServed: "IN" }],
         department: {
           "@type": "EducationalOrganization",

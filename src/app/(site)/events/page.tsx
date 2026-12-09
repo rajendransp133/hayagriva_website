@@ -7,7 +7,7 @@ import Backdrop from "@/components/Backdrop";
 import { getEvents, fmtDate, getPics } from "@/lib/data";
 import { pic } from "@/lib/images";
 
-export const generateMetadata = () => seo({ path: "/events", title: "Events", description: "News and events from Hayagriva International School." });
+export const generateMetadata = () => seo({ path: "/events", title: "School Events – Pudukkottai", description: "News and events from Hayagriva International School, a CBSE school in Kaikurichi, Pudukkottai." });
 export const revalidate = 300;
 
 const FILLS = ["bg-teal-deep text-paper", "bg-saffron text-ink", "bg-teal-light text-teal-deep"];
@@ -19,10 +19,10 @@ export default async function Events() {
   const past = events.filter((e) => e.date < today);
   // Few events: one grid with a tag on each card. Many: split into coming up / past.
   const groups = events.length <= 6
-    ? [{ label: "All events", items: [...upcoming, ...past] }].filter((g) => g.items.length > 0)
+    ? [{ label: "All Events", items: [...upcoming, ...past] }].filter((g) => g.items.length > 0)
     : [
-        { label: "Coming up", items: upcoming },
-        { label: "Past events", items: past },
+        { label: "Coming Up", items: upcoming },
+        { label: "Past Events", items: past },
       ].filter((g) => g.items.length > 0);
   return (
     <>

@@ -8,7 +8,7 @@ import VideoEmbed from "@/components/VideoEmbed";
 import { getVideos, fmtDate, getPics } from "@/lib/data";
 import { pic } from "@/lib/images";
 
-export const generateMetadata = () => seo({ path: "/videos", title: "Videos", description: "Videos from Hayagriva International School." });
+export const generateMetadata = () => seo({ path: "/videos", title: "Videos", description: "Videos from Hayagriva International School, a CBSE school in Pudukkottai." });
 export const revalidate = 300;
 
 export default async function Videos() {
@@ -28,14 +28,14 @@ export default async function Videos() {
                 </span>
               </div>
               <div className="flex flex-col justify-end p-6 sm:p-9">
-                <h2 className="t-h2">Videos will appear here</h2>
+                <h2 className="t-h2">Videos Will Appear Here</h2>
                 <p className="mt-4 text-(length:--t-body)">Videos from the school will be posted here. Until then, you are welcome to visit the campus.</p>
-                <Link href="/admissions#enquire" className="btn mt-6 self-start">Book a campus visit</Link>
+                <Link href="/admissions#enquire" className="btn mt-6 self-start">Book a Campus Visit</Link>
               </div>
             </div>
           ) : (
             <>
-              <h2 className="t-h2 text-teal-deep">All videos</h2>
+              <h2 className="t-h2 text-teal-deep">All Videos</h2>
               <ul className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2" data-reveal>
                 {videos.map((v) => (
                   <li key={v.id}>

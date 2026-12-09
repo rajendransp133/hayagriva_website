@@ -26,7 +26,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <PageHero slot="page-events" tone="teal" title={e.title} intro={[fmtDate(e.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), e.place].filter(Boolean).join(" · ")} image={e.cover_url ?? undefined} imageAlt={e.title}>
-        <Link href="/events" className="btn btn-paper">All events</Link>
+        <Link href="/events" className="btn btn-paper">All Events</Link>
       </PageHero>
       <section data-hdr="paper" className="chapter isolate bg-paper">
         <Backdrop color="#fbf6e1" pattern="teal" />

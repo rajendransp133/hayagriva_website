@@ -59,7 +59,7 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
             </p>
             {mode.open && (<>
             <label className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <span className="font-semibold">Child&apos;s date of birth</span>
+              <span className="font-semibold">Child&apos;s Date of Birth</span>
               <input
                 type="date"
                 value={dob}
@@ -85,7 +85,7 @@ export default function Journey({ bg, mode, stages: STAGES }: { bg?: Background;
           </div>
         </div>
 
-        <div className="acc mt-10 md:mt-14" role="tablist" aria-label="School stages">
+        <div className="acc mt-10 md:mt-14" role="tablist" aria-label="School Stages">
           {STAGES.map((s, i) => (
             <div
               key={s.id}

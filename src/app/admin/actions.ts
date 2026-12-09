@@ -61,8 +61,15 @@ export async function deleteItem(key: string, id: string) {
 
 export async function saveSettings(_: SaveState, form: FormData): Promise<SaveState> {
   const { supabase } = await requireAdmin();
-  const row = { id: 1, published: true, ...readFields(SETTINGS_FIELDS, form) };
-  const { error } = await supabase.from("settings").upsert(row);
+  const row: Record<string, unknown> = { id: 1, published: true, ...readFields(SETTINGS_FIELDS, form) };
+  let { error } = await supabase.from("settings").upsert(row);
+  if (error && /social_links/.test(error.message)) {
+    // Column not added yet: save everything else, and say what to run if links were entered.
+    const links = row.social_links;
+    delete row.social_links;
+    ({ error } = await supabase.from("settings").upsert(row));
+    if (!error && links) return { error: "Saved, except the school page links. To store them, in Supabase → SQL Editor run  alter table public.settings add column if not exists social_links text;" };
+  }
   if (error) return { error: error.message };
   revalidatePath("/", "layout");
   redirect("/admin/settings?saved=1");

@@ -18,7 +18,7 @@ export const IMAGE_SLOTS: Slot[] = [
   { key: "brand.share", page: "All pages", label: "Link preview picture (WhatsApp, Facebook) · 1200×630", src: "/og/hayagriva-og.jpg" },
   ...Array.from({ length: 12 }, (_, i) => ({
     key: `enquire.${i + 1}`, page: "All pages", label: `Enquiry section photo strip · picture ${i + 1} (Home and Admissions)`,
-    src: ["/media/campus.jpg", "/media/prekg.webp", "/media/smart.jpg", "/media/uniform-pair.webp", "/media/football.jpg", "/media/campus-front.jpg", "/media/arts.jpg", "/media/lav.webp", "/media/kidszone.jpg", "/media/lunch.jpg", "/media/teens.webp", "/media/bus.jpg"][i],
+    src: ["/media/campus.jpg", "/media/prekg.webp", "/media/smart.jpg", "/media/uniform-pair.webp", "/media/football.jpg", "/media/campus-front.jpg", "/media/arts.jpg", "/media/lav.webp", "/media/kidszone.jpg", "/media/lunch-meals.jpg", "/media/teens.webp", "/media/bus-hayagriva.jpg"][i],
   })),
   ...Array.from({ length: 4 }, (_, i) => ({
     key: `close.${i + 1}`, page: "All pages", label: `Closing pictures · ${i + 1} of 4 (Events, Gallery, Notices, Videos)`,
@@ -35,7 +35,7 @@ export const IMAGE_SLOTS: Slot[] = [
 
   // ── About
   { key: "about.hero", page: "About", label: "Top picture (school logo)", src: "/brand/heritage-seal-outline.png", note: CUTOUT },
-  { key: "about.faculty", page: "About", label: "Experienced & dedicated faculty", src: "/media/classroom.jpg" },
+  { key: "about.faculty", page: "About", label: "Experienced & dedicated faculty", src: "/media/classroom-hayagriva.jpg" },
   { key: "about.visit", page: "About", label: "Visit the campus", src: "/media/campus.jpg" },
   { key: "about.value-mata", page: "About", label: "Our values · Mata (mother)", src: "/media/value-mata.jpg" },
   { key: "about.value-pita", page: "About", label: "Our values · Pita (father)", src: "/media/value-pita.jpg" },
@@ -44,7 +44,7 @@ export const IMAGE_SLOTS: Slot[] = [
 
   // ── Academics
   { key: "academics.hero", page: "Academics", label: "Top picture", src: "/media/uniform-pair.webp", note: CUTOUT },
-  { key: "academics.early", page: "Academics", label: "Early years", src: "/media/classroom.jpg" },
+  { key: "academics.early", page: "Academics", label: "Early years", src: "/media/early-montessori.jpg" },
   { key: "academics.wellness", page: "Academics", label: "Morning wellness", src: "/media/campus-wide.jpg" },
   ...[...SPORTS.outdoor, ...SPORTS.indoor].map((s) => ({ key: `sport.${slug(s.name)}`, page: "Academics", label: `Sports · ${s.name}`, src: s.image })),
   ...ECA.map((g) => ({ key: `eca.${slug(g.group)}`, page: "Academics", label: `Extra-curricular · ${g.group} (collage)`, src: g.image })),

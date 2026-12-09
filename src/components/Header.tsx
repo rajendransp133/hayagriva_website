@@ -22,10 +22,10 @@ const TILES = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Admissions", href: "/admissions" },
-  { label: "Academics & sports", href: "/academics" },
+  { label: "Academics & Sports", href: "/academics" },
   { label: "Facilities", href: "/facilities" },
   { label: "Events", href: "/events" },
-  { label: "Photo albums", href: "/gallery" },
+  { label: "Photo Albums", href: "/gallery" },
   { label: "Videos", href: "/videos" },
   { label: "Notices", href: "/notices" },
   { label: "Contact", href: "/contact" },
@@ -35,8 +35,8 @@ const TILE_FILLS = ["bg-teal text-paper", "bg-teal-deep text-paper", "bg-teal-li
 export default function Header({ mode, logo }: { mode: Mode; logo: string }) {
   // Main action: enquiry while admissions are open, the school office otherwise.
   const cta = mode.open
-    ? { href: "/admissions#enquire", long: "Enquire now", short: "Enquire", drawer: `Enquire for ${mode.year}` }
-    : { href: "/contact", long: "Contact us", short: "Contact", drawer: "Contact the school" };
+    ? { href: "/admissions#enquire", long: "Enquire Now", short: "Enquire", drawer: `Enquire for ${mode.year}` }
+    : { href: "/contact", long: "Contact Us", short: "Contact", drawer: "Contact the School" };
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);

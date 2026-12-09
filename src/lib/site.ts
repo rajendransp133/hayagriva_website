@@ -20,11 +20,11 @@ export const SITE = {
   mapEmbed:
     "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sKaikurichi,+Aranthangi+Road,+Pudukkottai+622303",
   quote: "From little learners to future leaders – a journey of excellence!",
-  values: ["Mata", "Pita", "Guru", "Deivam"],
+  values: ["MATA", "PITA", "GURU", "DEIVAM"],
   tagline: "Rooted in Values, Guided by Wisdom, Inspired by Excellence",
   motto: ["Aspire", "Rise", "Shine"],
   established: 2027,
-  hours: "9:00 a.m. – 3:30 p.m.", // LKG to Grade VIII (client doc said Pre.KG; school has no Pre-KG)
+  hours: "9:00 a.m. – 3:45 p.m.", // LKG to Grade VIII (client doc said Pre.KG; school has no Pre-KG)
   ageCutoff: "31 July 2027",
 };
 
@@ -35,7 +35,7 @@ export const NAV: NavItem[] = [
   {
     label: "Academics", href: "/academics",
     children: [
-      { label: "Curriculum & sports", href: "/academics" },
+      { label: "Curriculum & Sports", href: "/academics" },
       { label: "Facilities", href: "/facilities" },
     ],
   },
@@ -44,7 +44,7 @@ export const NAV: NavItem[] = [
   {
     label: "Gallery", href: "/gallery",
     children: [
-      { label: "Photo albums", href: "/gallery" },
+      { label: "Photo Albums", href: "/gallery" },
       { label: "Videos", href: "/videos" },
     ],
   },
@@ -87,7 +87,7 @@ export const STAGES = [
     classes: "Pre-KG · LKG · UKG · Grade I · Grade II",
     grades: ["Pre-KG", "LKG", "UKG", "Grade I", "Grade II"],
     members: ["LKG", "UKG", "Grade I", "Grade II"],
-    text: "Guided by NCF-FS 2022, with play-based, activity-based, Montessori-inspired and experiential learning.",
+    text: "Guided by NCF, with play-based, activity-based, Montessori-inspired and experiential learning.",
     image: "/media/house-uniform-kids.webp",
     alt: "Three children playing football in the blue, orange and red Hayagriva house T-shirts",
   },
@@ -107,38 +107,38 @@ export const STAGES = [
     classes: "Grade VI · VII · VIII",
     grades: ["Grade VI", "VII", "VIII"],
     members: ["Grade VI", "Grade VII", "Grade VIII"],
-    text: "Hands-on learning in the composite science laboratory and the computer science laboratory, up to Grade VIII.",
+    text: "Hands-on learning in the composite science laboratory and the computer science laboratory.",
     image: "/media/teens.webp",
     alt: "Two middle-school students in the senior uniform with a dark vest",
   },
 ];
 
 export const ACADEMIC_FOCUS = [
-  ["Concepts first", "Academic excellence through conceptual understanding, experiential and competency-based learning."],
-  ["LSRW skills", "Listening, speaking, reading and writing for effective communication."],
-  ["Every kind of learner", "Experiences that cater to multiple intelligences and individual learning needs."],
-  ["Think and solve", "Critical thinking, creativity and problem-solving through practical use of knowledge."],
-  ["Ask and observe", "Analytical thinking, inquiry-based learning, observation and logical reasoning."],
-  ["Learn together", "Collaboration, teamwork, communication and peer learning."],
-  ["Digital literacy", "Confident and responsible use of technology."],
-  ["Real-life links", "Classroom learning connected to real-life experiences."],
-  ["Life skills", "Independent learning, self-confidence, leadership and essential life skills."],
+  ["Concepts First", "Academic excellence through conceptual understanding, experiential and competency-based learning."],
+  ["LSRW Skills", "Listening, speaking, reading and writing for effective communication."],
+  ["Every Kind of Learner", "Experiences that cater to multiple intelligences and individual learning needs."],
+  ["Think and Solve", "Critical thinking, creativity and problem-solving through practical use of knowledge."],
+  ["Ask and Observe", "Analytical thinking, inquiry-based learning, observation and logical reasoning."],
+  ["Learn Together", "Collaboration, teamwork, communication and peer learning."],
+  ["Digital Literacy", "Confident and responsible use of technology."],
+  ["Real-Life Links", "Classroom learning connected to real-life experiences."],
+  ["Life Skills", "Independent learning, self-confidence, leadership and essential life skills."],
   ["Values", "Ethical values, social responsibility and a lifelong love for learning."],
 ];
 
 export const FEATURES = [
-  { name: "Bag less, learn smart", fact: "Smart classrooms.", image: "/media/smart.jpg", alt: "A smart classroom with a large interactive screen" },
-  { name: "Nutritious lunch included", fact: "Well-balanced meals for students across all classes.", image: "/media/lunch.jpg", alt: "A South Indian meal served on a banana leaf", wide: true },
-  { name: "AC transport", fact: "Safe, comfortable, punctual air-conditioned transport.", image: "/media/bus.jpg", alt: "A yellow school bus" },
-  { name: "Sports & games", fact: "Pickleball, kabaddi, cricket, archery, skating and more.", image: "/media/football.jpg", alt: "Children playing football" },
-  { name: "Holistic development", fact: "Karate, Silambam, music, dance, Mridangam and art.", image: "/media/arts.jpg", alt: "Children painting at an arts festival" },
+  { name: "Bag Less, Learn Smart", fact: "Smart classrooms.", image: "/media/smart.jpg", alt: "A smart classroom with a large interactive screen" },
+  { name: "Nutritious Lunch Included", fact: "Well-balanced meals for students across all classes.", image: "/media/lunch-meals.jpg", alt: "A South Indian vegetarian meal in a steel plate on a banana leaf: rice, sambar, rasam, dal, vegetable poriyal, buttermilk, payasam, parotta and appalam", wide: true },
+  { name: "AC Transport", fact: "Safe, comfortable, punctual air-conditioned transport.", image: "/media/bus-hayagriva.jpg", alt: "The yellow air-conditioned school bus" },
+  { name: "Sports & Games", fact: "Pickleball, kabaddi, cricket, archery, skating and more.", image: "/media/football.jpg", alt: "Children playing football" },
+  { name: "Holistic Development", fact: "Karate, Silambam, music, dance and art.", image: "/media/arts.jpg", alt: "Children painting at an arts festival" },
 ];
 
 export const MORE_FEATURES = [
-  "Safe, green campus with CCTV",
-  "Faculty from across India",
-  "Yoga & Brain Gym every morning",
-  "Montessori classrooms",
+  "Safe, Green Campus with CCTV",
+  "Faculty from Across India",
+  "Yoga & Brain Gym Every Morning",
+  "Montessori Classrooms",
 ];
 
 type Facility = { name: string; text: string; image?: string };
@@ -146,40 +146,41 @@ type Facility = { name: string; text: string; image?: string };
 export const FACILITY_GROUPS: { id: string; title: string; items: Facility[] }[] = [
   {
     id: "academic",
-    title: "Academic infrastructure",
+    title: "Academic Infrastructure",
     items: [
-      { name: "Smart classrooms", text: "Technology-enabled classrooms for interactive and engaging learning.", image: "/media/smart.jpg" },
-      { name: "Montessori classrooms", text: "Montessori materials for hands-on exploration, independence and practical life skills.", image: "/media/classroom.jpg" },
-      { name: "School library", text: "A dedicated space to nurture reading habits and independent learning.", image: "/media/library.jpg" },
-      { name: "Composite science lab", text: "Hands-on scientific learning and exploration up to Grade VIII.", image: "/media/science.jpg" },
-      { name: "Computer science lab", text: "Digital literacy and technology skills up to Grade VIII.", image: "/media/computer.jpg" },
-      { name: "Indoor AC auditorium", text: "Assemblies, cultural programmes and performances.", image: "/media/ac.jpg" },
-      { name: "Art & activity rooms", text: "Creative spaces for artistic expression, imagination and hands-on learning.", image: "/media/arts.jpg" },
+      { name: "Smart Classrooms", text: "Technology-enabled classrooms for interactive and engaging learning.", image: "/media/smart.jpg" },
+      { name: "Montessori Classrooms", text: "Montessori materials for hands-on exploration, independence and practical life skills.", image: "/media/classroom-hayagriva.jpg" },
+      { name: "School Library", text: "A dedicated space to nurture reading habits and independent learning.", image: "/media/library-hayagriva.jpg" },
+      { name: "Composite Science Lab", text: "Hands-on scientific learning and exploration.", image: "/media/science-lab-v2.jpg" },
+      { name: "Computer Science Lab", text: "Digital literacy and technology skills.", image: "/media/computer.jpg" },
+      { name: "Robotics Lab", text: "Hands-on learning in robotics, coding and problem-solving.", image: "/media/robotics-v2.jpg" },
+      { name: "Indoor AC Auditorium", text: "Assemblies, cultural programmes and performances.", image: "/media/ac.jpg" },
+      { name: "Art & Activity Rooms", text: "Creative spaces for artistic expression, imagination and hands-on learning.", image: "/media/arts.jpg" },
     ],
   },
   {
     id: "care",
-    title: "Student care & safety",
+    title: "Student Care & Safety",
     items: [
-      { name: "CCTV surveillance", text: "Security measures for a safe and secure school environment.", image: "/media/cctv.jpg" },
-      { name: "Wellness room & first aid", text: "Care, comfort and first-aid support whenever a child feels unwell." },
+      { name: "CCTV Surveillance", text: "Security measures for a safe and secure school environment.", image: "/media/cctv.jpg" },
+      { name: "Wellness Room & First Aid", text: "Care, comfort and first-aid support whenever a child feels unwell." },
     ],
   },
   {
     id: "play",
-    title: "Sports & recreation",
+    title: "Sports & Recreation",
     items: [
-      { name: "Indoor & outdoor sports areas", text: "Dedicated spaces for recreation and physical development.", image: "/media/basketball.jpg" },
-      { name: "Indoor children's play area", text: "Imaginative play, sensory exploration and social interaction.", image: "/media/kidszone.jpg" },
-      { name: "Outdoor children's play area", text: "Active play for balance, coordination and joyful exploration.", image: "/media/kgoutdoor.jpg" },
+      { name: "Indoor & Outdoor Sports Areas", text: "Dedicated spaces for recreation and physical development.", image: "/media/playground-big.jpg" },
+      { name: "Indoor Children's Play Area", text: "Imaginative play, sensory exploration and social interaction.", image: "/media/kidszone.jpg" },
+      { name: "Outdoor Children's Play Area", text: "Active play for balance, coordination and joyful exploration.", image: "/media/kgoutdoor.jpg" },
     ],
   },
 ];
 
 export const CARE_BLOCKS = [
-  { name: "Nutritious & balanced meals", text: "We provide nutritious, well-balanced meals to students across all classes, supporting healthy growth, physical well-being and active learning. Good nutrition is vital to children's health, development and readiness to learn.", image: "/media/lunch.jpg", alt: "A balanced South Indian meal" },
-  { name: "Safe & comfortable AC transport", text: "Our air-conditioned school transport gives students a safe, comfortable and convenient journey to and from school, with a strong emphasis on safety and punctuality.", image: "/media/bus.jpg", alt: "A yellow school bus" },
-  { name: "A green & serene campus", text: "Nestled amidst lush greenery, our spacious campus blends the tranquillity of nature with modern facilities. With safety and well-being at its heart, children have the freedom to explore, discover and flourish.", image: "/media/campus.jpg", alt: "The Hayagriva campus at golden hour" },
+  { name: "Nutritious & Balanced Meals", text: "We provide nutritious, well-balanced meals to students across all classes, supporting healthy growth, physical well-being and active learning. Good nutrition is vital to children's health, development and readiness to learn.", image: "/media/lunch-meals.jpg", alt: "A South Indian vegetarian meal in a steel plate on a banana leaf: rice, sambar, rasam, dal, vegetable poriyal, buttermilk, payasam, parotta and appalam" },
+  { name: "Safe & Comfortable AC Transport", text: "Our air-conditioned school transport gives students a safe, comfortable and convenient journey to and from school, with a strong emphasis on safety and punctuality.", image: "/media/bus-hayagriva.jpg", alt: "The yellow air-conditioned school bus" },
+  { name: "A Green & Serene Campus", text: "Nestled amidst lush greenery, our spacious campus blends the tranquillity of nature with modern facilities. With safety and well-being at its heart, children have the freedom to explore, discover and flourish.", image: "/media/campus.jpg", alt: "The Hayagriva campus at golden hour" },
 ];
 
 export type Sport = { name: string; image: string; badge?: string[] };
@@ -187,7 +188,7 @@ export const SPORTS: { outdoor: Sport[]; indoor: Sport[] } = {
   outdoor: [
     { name: "Football", image: "/media/football.jpg" },
     { name: "Volleyball", image: "/media/volleyball.jpg" },
-    { name: "Basketball", image: "/media/basketball.jpg" },
+    { name: "Basketball", image: "/media/basketball-v2.jpg" },
     { name: "Cricket", image: "/media/cricket.jpg" },
     { name: "Kabaddi", image: "/media/kabaddi.jpg" },
     { name: "Pickleball", image: "/media/pickleball.jpg", badge: ["1st", "time in", "Pudukkottai"] },
@@ -196,22 +197,22 @@ export const SPORTS: { outdoor: Sport[]; indoor: Sport[] } = {
     { name: "Skating", image: "/media/skating.jpg" },
   ],
   indoor: [
-    { name: "Table tennis", image: "/media/tabletennis.jpg" },
+    { name: "Table Tennis", image: "/media/tabletennis.jpg" },
     { name: "Carrom", image: "/media/carrom.jpg" },
     { name: "Chess", image: "/media/chess.jpg" },
     { name: "Ludo", image: "/media/ludo.jpg" },
     { name: "Scrabble", image: "/media/scrabble.jpg" },
-    { name: "Board games", image: "/media/boardgames.jpg" },
+    { name: "Board Games", image: "/media/boardgames.jpg" },
   ],
 };
 
 export const ECA = [
-  { group: "Sports & skill development", image: "/media/eca-sports.jpg", items: ["Karate", "Silambam", "Skating", "Archery", "Chess"] },
-  { group: "Music & performing arts", image: "/media/eca-music.jpg", items: ["Classical music", "Western music", "Classical dance", "Mridangam", "Drums", "Keyboard"] },
-  { group: "Creative arts", image: "/media/eca-creative.jpg", items: ["Art", "Craft"] },
+  { group: "Sports & Skill Development", image: "/media/eca-sports.jpg", items: ["Karate", "Silambam", "Skating", "Archery", "Chess"] },
+  { group: "Music & Performing Arts", image: "/media/eca-music-v2.jpg", items: ["Classical Music", "Classical Dance", "Drums", "Keyboard"] },
+  { group: "Creative Arts", image: "/media/eca-creative.jpg", items: ["Art", "Craft"] },
 ];
 
-export type Leader = { key: string; name: string; role: string; years?: number; line?: string; image: string };
+export type Leader = { key: string; name: string; role: string; years?: number; line?: string; bio?: string; image: string };
 
 export const LEADERS: Leader[] = [
   {
@@ -243,6 +244,9 @@ export const LEADERS: Leader[] = [
     key: "executive-director",
     name: "SP. Ramu",
     role: "Executive Director",
+    years: 10,
+    line: "years of experience",
+    bio: "An accomplished architect, experienced across Pudukkottai, Chennai and other major cities, who builds exceptional schools and inspiring learning spaces.",
     image: "/media/leader-executive-director.jpg",
   },
 ];
@@ -252,9 +256,7 @@ export const CREDITS = [
   {"what": "Extra-curricular collage: karate", "title": "Children's Karate tournament at Makerere University in Kampala.jpg", "creator": "Samson Ssemakadde", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Children%27s_Karate_tournament_at_Makerere_University_in_Kampala.jpg"},
   {"what": "Extra-curricular collage: silambam", "title": "Silambam in tamilnadu.jpg", "creator": "SAHAYA RAJAN S", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Silambam_in_tamilnadu.jpg"},
   {"what": "Extra-curricular collage: classical music", "title": "S.R Rajasree(Right) S.R Mahadeva Sarma(left).jpg", "creator": "SpinzySowmy", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:S.R_Rajasree(Right)_S.R_Mahadeva_Sarma(left).jpg"},
-  {"what": "Extra-curricular collage: western music", "title": "PTU Brillante Music Club Holiday Performance at Camp Humphreys (8790684).jp", "creator": "U.S. Army photo by Pfc. Michelle Lessard-Terry", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:PTU_Brillante_Music_Club_Holiday_Performance_at_Camp_Humphreys_(8790684).jpg"},
   {"what": "Extra-curricular collage: classical dance", "title": "Bharatanatyam", "creator": "navyaspurthi", "license": "pdm", "page": "https://www.flickr.com/photos/157254655@N06/48011925571"},
-  {"what": "Extra-curricular collage: mridangam", "title": "Mridangam transparent.png", "creator": "Unknown", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mridangam_transparent.png"},
   {"what": "Extra-curricular collage: drums", "title": "OutsideBRX-15.JPG", "creator": "Original uploader and author was TommySalamiiiiii at en.wikipedia", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:OutsideBRX-15.JPG"},
   {"what": "Extra-curricular collage: keyboard", "title": "Keyboard practice (Unsplash).jpg", "creator": "João Silas joaosilas", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Keyboard_practice_(Unsplash).jpg"},
   {"what": "Extra-curricular collage: art", "title": "Children decorate a paper tiaras during the Military Child Education Coalit", "creator": "Cpl. Sarah Wolff", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Children_decorate_a_paper_tiaras_during_the_Military_Child_Education_Coalition%27s,_Tell_Me_a_Story_event,_in_the_Warrior_Hope_and_Care_Center_at_Camp_Pendleton_Calif.,_April_30,_2013_130430-M-LD192-121.jpg"},
@@ -278,32 +280,25 @@ export const CREDITS = [
   { "what": "Background: blue craft supplies", "title": "Blue arts and crafts supplies flat lay", "creator": "rawpixel", "license": "CC0", "page": "https://www.rawpixel.com/image/11515821/blue-arts-and-crafts-supplies-flat-lay" },
   { "what": "Background: pencils in a row", "title": "Free colorful pencils image", "creator": "rawpixel", "license": "CC0", "page": "https://www.rawpixel.com/image/5911710/image-background-white-public-domain" },
   {
-    "what": "School bus",
-    "title": "Yellow school bus",
-    "creator": "usepa / rawpixel",
-    "license": "CC0",
-    "page": "https://www.rawpixel.com/image/9648143/photo-image-yellow-school-bus"
-  },
-  {
     "what": "Lunch",
-    "title": "Traditional South Indian meal on a banana leaf",
-    "creator": "Jose Varghese",
+    "title": "South Indian Thali Plate (table widened at the sides)",
+    "creator": "Rohit Motwani",
     "license": "CC0",
-    "page": "https://wordpress.org/photos/photo/71268977c5/"
+    "page": "https://wordpress.org/photos/photo/66865bead0/"
   },
   {
-    "what": "Library",
-    "title": "Ryerson University Library",
-    "creator": "Open Grid Scheduler / Grid Engine",
-    "license": "CC0",
-    "page": "https://www.flickr.com/photos/29155878@N03/17102877981"
+    "what": "Robotics Lab",
+    "title": "WRO India Robot football match",
+    "creator": "Unmesh Das",
+    "license": "Public domain",
+    "page": "https://www.flickr.com/photos/135769834@N07/30055560404"
   },
   {
     "what": "Science lab",
-    "title": "Lab Tour",
-    "creator": "NIH-NCATS",
-    "license": "Public domain",
-    "page": "https://www.flickr.com/photos/64860478@N05/38218800171"
+    "title": "Free chemistry science test tubes",
+    "creator": "rawpixel",
+    "license": "CC0",
+    "page": "https://www.rawpixel.com/image/5914454/image-public-domain-medicine-free"
   },
   {
     "what": "Smart classroom",
@@ -377,13 +372,20 @@ export const CREDITS = [
   },
   {
     "what": "Basketball",
-    "title": "2013_07_06_Mogadishu_Basketball_C.jpg",
-    "creator": "AMISOM Public Information",
+    "title": "Outdoor basketball hoop against a blue sky",
+    "creator": "mdburnette",
     "license": "CC0",
-    "page": "https://www.flickr.com/photos/61765479@N08/9232310862"
+    "page": "https://wordpress.org/photos/photo/2426205890/"
   },
   {
-    "what": "Table tennis",
+    "what": "Indoor & Outdoor Sports Areas",
+    "title": "Playground of Police Lines School and College, Rangpur",
+    "creator": "Cerium4B",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=152341223"
+  },
+  {
+    "what": "Table Tennis",
     "title": "Table Tennis",
     "creator": "keramotul.islam",
     "license": "CC0",
@@ -404,11 +406,11 @@ export const CREDITS = [
     "page": "https://www.rawpixel.com/image/6026767/photo-image-public-domain-black-white"
   },
   {
-    "what": "Classroom",
-    "title": "Elfton Elementary School Classroom interior (Pre-K, Kindergarten, F…",
-    "creator": "PatrickRich",
-    "license": "Public domain",
-    "page": "https://www.flickr.com/photos/91689877@N03/50543822908"
+    "what": "Early years (Montessori play)",
+    "title": "Kid playing educational toy",
+    "creator": "Markus Spiske / rawpixel",
+    "license": "CC0",
+    "page": "https://www.rawpixel.com/image/432469/kid-playing-with-wooden-toy"
   },
   {
     "what": "Robotics",

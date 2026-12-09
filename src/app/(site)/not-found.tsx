@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
+export const metadata: Metadata = { title: "Page Not Found", robots: { index: false } };
 
 export default function NotFound() {
   return (
@@ -9,7 +9,7 @@ export default function NotFound() {
       <div>
         <h1 className="t-display !text-(length:--t-hero)">Lost?</h1>
         <p className="mt-4 text-(length:--t-body)">That page has galloped away.</p>
-        <Link href="/" className="btn btn-ink mt-8">Back to home</Link>
+        <Link href="/" className="btn btn-ink mt-8">Back to Home</Link>
       </div>
     </section>
   );

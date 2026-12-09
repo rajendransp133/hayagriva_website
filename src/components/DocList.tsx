@@ -31,7 +31,7 @@ export default function DocList({ docs, empty = "Documents will be published her
                       {d.file_url && <a href={d.file_url} download className="btn !min-h-[42px]">Download</a>}
                     </div>
                   ) : (
-                    <span className="text-(length:--t-small) font-semibold text-teal">To be uploaded</span>
+                    <span className="text-(length:--t-small) font-semibold text-teal">To Be Uploaded</span>
                   )}
                 </li>
               );

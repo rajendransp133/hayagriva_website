@@ -70,7 +70,7 @@ export default function Popup({ popup }: { popup: P }) {
           {popup.message && <p className="line-clamp-4 text-(length:--t-body) sm:line-clamp-none">{popup.message}</p>}
           <div className="mt-auto flex flex-wrap gap-2 sm:gap-3">
             {popup.link && (
-              <Link href={popup.link} className="btn btn-ink" onClick={close}>{popup.link_label || "Read more"}</Link>
+              <Link href={popup.link} className="btn btn-ink" onClick={close}>{popup.link_label || "Read More"}</Link>
             )}
             <button className="btn btn-paper" onClick={close}>Close</button>
           </div>

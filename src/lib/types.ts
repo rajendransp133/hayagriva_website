@@ -104,6 +104,7 @@ export type Settings = {
   about_text: string;
   vision_text: string;
   mission_text: string;
+  social_links?: string | null; // one URL per line → JSON-LD sameAs
 };
 
 export type Enquiry = {

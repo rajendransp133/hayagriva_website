@@ -11,7 +11,7 @@ export default function NoticeTabs({ tabs }: { tabs: Tab[] }) {
   const tab = tabs[active];
   return (
     <div className="mt-14 grid gap-6 md:grid-cols-[180px_1fr] md:gap-10">
-      <div role="tablist" aria-label="Notice board" className="sticky top-[68px] z-10 grid grid-cols-3 gap-[6px] sm:top-[76px] md:static md:grid-cols-1 md:content-start">
+      <div role="tablist" aria-label="Notice Board" className="sticky top-[68px] z-10 grid grid-cols-3 gap-[6px] sm:top-[76px] md:static md:grid-cols-1 md:content-start">
         {tabs.map((t, i) => (
           <button
             key={t.key}

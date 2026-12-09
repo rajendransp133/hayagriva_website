@@ -141,6 +141,7 @@ export const SETTINGS_FIELDS: Field[] = [
   { name: "mission_text", label: "Our mission", type: "textarea" },
   { name: "chairman_message", label: "Chairman's message", type: "textarea" },
   { name: "secretary_message", label: "Correspondent's message", type: "textarea" },
+  { name: "social_links", label: "School pages elsewhere (Google Business Profile, Facebook, Instagram, YouTube): one link per line", type: "textarea", help: "Not shown on the page; tells Google these profiles belong to the school." },
 ];
 
 export function getResource(key: string) {

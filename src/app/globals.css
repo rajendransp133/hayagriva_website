@@ -74,6 +74,10 @@ body {
 .cell-input:focus-visible {
   outline: none;
 }
+/* Paragraphs: always left-aligned (never justified), lines balanced so no ragged short last line. */
+@layer base {
+  p, li, blockquote, figcaption, dd { text-wrap: balance; }
+}
 img {
   display: block;
   max-width: 100%;
@@ -124,6 +128,7 @@ img {
   position: relative;
   padding-block: var(--gap);
 }
+.faq summary::-webkit-details-marker { display: none; }
 
 /* ── Controls ──────────────────────────────────────────────────────────────── */
 .btn {
@@ -482,6 +487,16 @@ img {
   .bg-drift, .doodle { animation: none; }
 }
 
+/* About · motto: first letters A · R · S (the founder's initials) set in a teal tile. */
+.motto-initial {
+  display: inline-block;
+  background: var(--color-teal-deep);
+  color: var(--color-saffron-light);
+  padding: 0.04em 0.1em 0;
+  margin-right: 0.04em;
+  border-radius: 0.1em;
+  line-height: 1;
+}
 /* About · motto: the logo's ribbon (flat band with folded swallow-tail ends). */
 .motto-ribbon {
   position: relative;
@@ -522,20 +537,26 @@ img {
 @media (prefers-reduced-motion: reduce) { .drawer, .drawer li { animation: none; } }
 
 /* Round "first in town" seal on a sport picture (e.g. pickleball). */
+/* "1st time in Pudukkottai" stamp (Pickleball): dark teal disc, saffron type, cream ring so it reads on any photo. */
 .sport-seal {
-  position: absolute; top: 10px; right: 10px; z-index: 1;
+  position: absolute; top: 12px; right: 12px; z-index: 1;
   display: grid; place-content: center; justify-items: center; text-align: center;
-  width: clamp(96px, 9vw, 118px); aspect-ratio: 1; border-radius: 9999px;
-  background: #f2a900; color: #00343b;
-  box-shadow: inset 0 0 0 4px #f2a900, inset 0 0 0 6px #00343b, 0 2px 0 rgb(0 0 0 / 0.15);
+  width: clamp(128px, 11vw, 156px); aspect-ratio: 1; border-radius: 9999px;
+  background: #00343b; color: #f8c64e;
+  box-shadow: 0 0 0 5px #fbf6e1, inset 0 0 0 5px #00343b, inset 0 0 0 7px #f2a900, 0 10px 24px rgb(0 0 0 / 0.38);
   transform: rotate(-10deg);
-  font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; line-height: 1;
+  font-family: var(--font-sans); font-weight: 800; text-transform: uppercase; line-height: 1;
+  animation: seal-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
-.sport-seal span { font-size: clamp(9px, 0.8vw, 11px); letter-spacing: 0.01em; }
-.sport-seal span:first-child { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 2.6vw, 36px); text-transform: none; line-height: 0.9; }
-.sport-seal span:nth-child(2) { margin-top: 2px; }
+.sport-seal span { font-size: clamp(11px, 0.95vw, 13px); letter-spacing: 0.04em; color: #fbf6e1; }
+.sport-seal span:first-child { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 3.8vw, 54px); text-transform: none; line-height: 0.85; color: #f8c64e; }
+.sport-seal span:nth-child(2) { margin-top: 4px; }
+.sport-seal span:last-child { color: #f8c64e; font-size: clamp(12px, 1.05vw, 14px); margin-top: 2px; }
+@keyframes seal-pop { from { transform: rotate(-30deg) scale(0.4); opacity: 0; } to { transform: rotate(-10deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sport-seal { animation: none; } }
 @media (max-width: 639px) {
-  .sport-seal { top: 6px; right: 6px; width: 74px; box-shadow: inset 0 0 0 3px #f2a900, inset 0 0 0 4.5px #00343b; }
-  .sport-seal span { font-size: 7.5px; letter-spacing: 0; }
-  .sport-seal span:first-child { font-size: 24px; }
+  .sport-seal { top: 7px; right: 7px; width: 84px; box-shadow: 0 0 0 3.5px #fbf6e1, inset 0 0 0 4px #00343b, inset 0 0 0 5.5px #f2a900, 0 6px 14px rgb(0 0 0 / 0.35); }
+  .sport-seal span { font-size: 7.5px; letter-spacing: 0.01em; }
+  .sport-seal span:first-child { font-size: 30px; }
+  .sport-seal span:last-child { font-size: 8.5px; }
 }

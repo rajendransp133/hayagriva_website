@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 import { getPics } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import { seo } from "@/lib/seo";
+import { HOME_TITLE, seo } from "@/lib/seo";
 import "./globals.css";
 
 // Self-hosted (Latin subset of the OFL variable fonts) so builds never depend on fetching Google Fonts.
@@ -19,10 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...base,
     metadataBase: new URL(SITE.url),
-    title: { default: `${SITE.name} · CBSE school in Pudukkottai`, template: `%s · ${SITE.name}` },
+    title: { default: HOME_TITLE, template: `%s | ${SITE.name}` },
     applicationName: SITE.name,
     category: "education",
-    keywords: ["Hayagriva International School", "CBSE school Pudukkottai", "CBSE school Kaikurichi", "LKG admission Pudukkottai", "school admissions 2027-28 Pudukkottai", "Aranthangi Road school"],
+    keywords: [
+      "Hayagriva International School", "school in Pudukkottai", "CBSE school in Pudukkottai", "best CBSE school in Pudukkottai",
+      "English medium school in Pudukkottai", "international school Pudukkottai", "LKG admission Pudukkottai", "school admission Pudukkottai",
+      "primary school Pudukkottai", "kindergarten Pudukkottai", "CBSE school Kaikurichi", "school on Aranthangi Road", "CBSE school near Aranthangi",
+    ],
     formatDetection: { telephone: false, email: false, address: false },
     // Indexing is allowed by default; only ask Google for large picture previews. /admin and 404 add noindex themselves.
     robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1 } },

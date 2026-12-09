@@ -13,9 +13,9 @@ const TONES = {
 
 /** Inner-page opener: a full colour field with the page title set very large. */
 export default async function PageHero({
-  title, intro, tone = "teal", image, imageAlt = "", cutout = false, slot, children,
+  title, intro, note, tone = "teal", image, imageAlt = "", cutout = false, slot, children,
 }: {
-  slot?: string; title: string; intro: string; tone?: keyof typeof TONES; image?: string; imageAlt?: string; cutout?: boolean; children?: React.ReactNode;
+  slot?: string; title: string; intro: React.ReactNode; note?: string; tone?: keyof typeof TONES; image?: string; imageAlt?: string; cutout?: boolean; children?: React.ReactNode;
 }) {
   const t = TONES[tone];
   const bg = slot ? (await getBackgrounds())[slot] : undefined;
@@ -27,6 +27,7 @@ export default async function PageHero({
         <div className={`col-span-12 ${image ? "lg:col-span-7" : "lg:col-span-10"}`} data-reveal>
           <h1 className="font-display font-extrabold leading-[0.9] tracking-[-0.03em] text-(length:--t-hero) text-balance">{title}</h1>
           <p className={`mt-6 max-w-[48ch] text-(length:--t-lead) leading-snug ${t.body}`}>{intro}</p>
+          {note && <p className="mt-4 max-w-[52ch] text-(length:--t-small) italic leading-snug opacity-80">{note}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
         {image && (

@@ -4,7 +4,7 @@ import PageClose from "@/components/PageClose";
 import { getNotices, fmtDate, getPics } from "@/lib/data";
 import { pic } from "@/lib/images";
 
-export const generateMetadata = () => seo({ path: "/notices", title: "Notices & circulars", description: "Latest notices, circulars and events from Hayagriva International School, Pudukkottai." });
+export const generateMetadata = () => seo({ path: "/notices", title: "Notices & Circulars", description: "Latest notices, circulars and events from Hayagriva International School, Pudukkottai." });
 export const revalidate = 300;
 
 export default async function Notices() {
@@ -15,7 +15,7 @@ export default async function Notices() {
   ] as const;
   return (
     <>
-      <PageHero slot="page-notices" tone="teal" title="Notice board" intro="Announcements and circulars from the school office, newest first." image={pic(pics, "notices.hero")} imageAlt="Two students in the Hayagriva uniform" cutout />
+      <PageHero slot="page-notices" tone="teal" title="Notice Board" intro="Announcements and circulars from the school office, newest first." image={pic(pics, "notices.hero")} imageAlt="Two students in the Hayagriva uniform" cutout />
       <section data-hdr="paper" className="chapter bg-paper">
         <div className="wrap grid12 gap-y-16">
           {groups.map((g) => {
@@ -33,7 +33,7 @@ export default async function Notices() {
                         <h3 className="mt-1 text-(length:--t-body) font-bold leading-snug md:text-(length:--t-card)">{n.title}</h3>
                         {n.body && <p className="mt-2 whitespace-pre-line text-(length:--t-body)">{n.body}</p>}
                         {n.file_url && (
-                          <a href={n.file_url} target="_blank" rel="noopener" className="btn btn-ink mt-4 !min-h-[42px]">Download attachment</a>
+                          <a href={n.file_url} target="_blank" rel="noopener" className="btn btn-ink mt-4 !min-h-[42px]">Download Attachment</a>
                         )}
                       </li>
                     ))}

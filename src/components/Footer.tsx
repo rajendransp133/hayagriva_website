@@ -5,8 +5,8 @@ import { SITE } from "@/lib/site";
 import type { Mode } from "@/lib/mode";
 
 const LINKS: [string, string][] = [
-  ["About us", "/about"], ["Academics & sports", "/academics"], ["Facilities", "/facilities"], ["Admissions", "/admissions"],
-  ["Events", "/events"], ["Photo albums", "/gallery"], ["Videos", "/videos"], ["Notice board", "/notices"], ["Contact", "/contact"],
+  ["About Us", "/about"], ["Academics & Sports", "/academics"], ["Facilities", "/facilities"], ["Admissions", "/admissions"],
+  ["Events", "/events"], ["Photo Albums", "/gallery"], ["Videos", "/videos"], ["Notice Board", "/notices"], ["Contact", "/contact"],
 ];
 
 export default function Footer({ settings, mode, logo }: { settings: Settings; mode: Mode; logo: string }) {
@@ -33,11 +33,11 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
           <p className="mt-6 max-w-[34ch] font-display text-(length:--t-lead) leading-snug">{SITE.tagline}</p>
         </div>
         <div className="lg:col-span-6 lg:text-right">
-          <p className="text-(length:--t-body) font-semibold text-saffron-light">{mode.open ? `Admissions ${mode.year} · call or WhatsApp` : "Call or WhatsApp the school office"}</p>
+          <p className="text-(length:--t-body) font-semibold text-saffron-light">{mode.open ? `Admissions ${mode.year}` : "Call or WhatsApp the School Office"}</p>
           <a href={tel} className="mt-1 block whitespace-nowrap font-display text-(length:--t-h2) font-extrabold leading-[1.05] hover:text-saffron-light">{settings.phone}</a>
           <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
-            <a href={tel} className="btn">Call now</a>
-            <a href={wa} target="_blank" rel="noopener" className="btn btn-paper">WhatsApp us</a>
+            <a href={tel} className="btn">Call Now</a>
+            <a href={wa} target="_blank" rel="noopener" className="btn btn-paper">WhatsApp Us</a>
           </div>
         </div>
       </div>
@@ -45,13 +45,13 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
       {/* three colour cards: campus, office, pages */}
       <div className="wrap grid gap-[10px] pb-14 md:grid-cols-2 lg:grid-cols-3 lg:pb-20">
         <div className="flex flex-col rounded-[24px] bg-saffron p-6 text-ink sm:p-8">
-          <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">School campus</h2>
+          <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">School Campus</h2>
           <p className="mt-4 text-(length:--t-body) leading-[1.5]">{settings.school_address}</p>
           <p className="mt-2 text-(length:--t-body)">School hours (LKG to Grade VIII) <span className="whitespace-nowrap">{SITE.hours}</span></p>
           <a href={SITE.mapLink} target="_blank" rel="noopener" className="link mt-auto inline-block pt-6 text-(length:--t-body) font-bold">Open in Google Maps</a>
         </div>
         <div className="flex flex-col rounded-[24px] bg-teal-light p-6 text-teal-deep sm:p-8">
-          <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">Admission office</h2>
+          <h2 className="font-display text-(length:--t-h3) font-extrabold leading-none">Admission Office</h2>
           <p className="mt-4 text-(length:--t-body) leading-[1.5]">{settings.office_address}</p>
           {settings.office_hours && <p className="mt-2 text-(length:--t-body)">{settings.office_hours}</p>}
           <a href={SITE.officeMapLink} target="_blank" rel="noopener" className="link mt-3 inline-block text-(length:--t-body) font-bold">Open in Google Maps</a>
@@ -75,8 +75,8 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
           <p className="font-semibold tracking-[0.04em] text-saffron-light">MATA · PITA · GURU · DEIVAM</p>
           <p>© {new Date().getFullYear()} Hayagriva International School, Kaikurichi, Pudukkottai · CBSE</p>
           <p className="flex gap-5 whitespace-nowrap">
-            <Link className="link inline-block py-0.5" href="/admin">Staff login</Link>
-            <a className="link inline-block py-0.5" href="#main">Back to top</a>
+            <Link className="link inline-block py-0.5" href="/admin">Staff Login</Link>
+            <a className="link inline-block py-0.5" href="#main">Back to Top</a>
           </p>
         </div>
       </div>

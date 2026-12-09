@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Album } from "@/lib/types";
 import { fmtDate } from "@/lib/format";
 
-const KIND: Record<Album["category"], string> = { gallery: "School life", sports: "Sports", facilities: "Facilities" };
+const KIND: Record<Album["category"], string> = { gallery: "School Life", sports: "Sports", facilities: "Facilities" };
 
 /** A photograph with its label strip attached, like a print with a swing tag. */
 export default function AlbumTile({ album }: { album: Album; i?: number }) {

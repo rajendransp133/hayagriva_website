@@ -6,7 +6,7 @@ import Backdrop from "@/components/Backdrop";
 import { getPics } from "@/lib/data";
 import { lists, pic } from "@/lib/images";
 
-export const generateMetadata = () => seo({ path: "/facilities", title: "Campus & facilities", description: "Smart and Montessori classrooms, library, science and computer labs, AC auditorium, wellness room, CCTV, play areas, meals and AC transport at Hayagriva International School." });
+export const generateMetadata = () => seo({ path: "/facilities", title: "Campus & Facilities – CBSE School in Kaikurichi, Pudukkottai", description: "Smart and Montessori classrooms, library, labs, AC auditorium, CCTV, play areas, meals and AC school bus at Hayagriva International School, Pudukkottai." });
 
 export const revalidate = 300;
 
@@ -18,7 +18,7 @@ export default async function Facilities() {
   const noPic = academic.items.filter((f) => !f.image);
   return (
     <>
-      <PageHero slot="page-facilities" tone="light" title="Spaces to learn" intro="Opportunities to explore. Freedom to excel. A thoughtfully designed campus for academic learning, physical fitness, creativity and holistic development." image={pic(pics, "facilities.hero")} imageAlt="Front view of the Hayagriva campus" />
+      <PageHero slot="page-facilities" tone="light" title="Spaces to Learn" note="Some pictures on this page are for illustration only. Photos of our own campus and students will be added soon." intro="Opportunities to explore. Freedom to excel. A thoughtfully designed campus for academic learning, physical fitness, creativity and holistic development." image={pic(pics, "facilities.hero")} imageAlt="Front view of the Hayagriva campus" />
 
       <section data-hdr="paper" className="chapter bg-paper">
         <div className="wrap">
@@ -72,7 +72,7 @@ export default async function Facilities() {
         <div className="wrap">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
             <h2 className="t-h2 text-teal-deep">{play.title}</h2>
-            <Link href="/academics#sports" className="btn">See the sports list</Link>
+            <Link href="/academics#sports" className="btn">See the Sports List</Link>
           </div>
           <ul className="mt-12 grid gap-[10px] md:grid-cols-3" data-reveal>
             {play.items.map((f) => (
@@ -97,7 +97,7 @@ export default async function Facilities() {
             <div className={`col-span-12 md:col-span-5 ${i % 2 ? "md:order-1" : "md:col-start-8"}`} data-reveal>
               <h2 className={`t-h2 ${i === 1 ? "" : "text-teal-deep"}`}>{b.name}</h2>
               <p className="mt-6 text-(length:--t-lead) leading-[1.55]">{b.text}</p>
-              {i === 2 && <Link href="/admissions#enquire" className="btn mt-8">Book a campus visit</Link>}
+              {i === 2 && <Link href="/admissions#enquire" className="btn mt-8">Book a Campus Visit</Link>}
             </div>
           </div>
         </section>

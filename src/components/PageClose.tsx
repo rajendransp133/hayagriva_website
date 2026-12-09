@@ -17,12 +17,12 @@ export default async function PageClose() {
     <section data-hdr="saffron" className="chapter bg-saffron" aria-labelledby="close-title">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
-          <h2 id="close-title" className="t-h2 max-w-[16ch]">{mode.open ? `Admissions open for ${mode.year}` : "Come and see the campus"}</h2>
+          <h2 id="close-title" className={`t-h2 ${mode.open ? "md:whitespace-nowrap" : "max-w-[16ch]"}`}>{mode.open ? `Admissions open for ${mode.year}` : "Come and See the Campus"}</h2>
           <div className="flex flex-wrap gap-3">
             {mode.open
-              ? <Link href="/admissions#enquire" className="btn btn-ink">Enquire now</Link>
-              : <Link href="/contact" className="btn btn-ink">Contact us</Link>}
-            <Link href="/gallery" className="btn btn-paper">See the campus</Link>
+              ? <Link href="/admissions#enquire" className="btn btn-ink">Enquire Now</Link>
+              : <Link href="/contact" className="btn btn-ink">Contact Us</Link>}
+            <Link href="/gallery" className="btn btn-paper">See the Campus</Link>
           </div>
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-[10px] md:grid-cols-4" data-reveal>

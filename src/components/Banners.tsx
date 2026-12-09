@@ -18,8 +18,8 @@ export default function Banners({ banners }: { banners: Banner[] }) {
         <Img sizes="(min-width: 1024px) 60vw, 100vw" src={b.image_url} alt={b.title} className="block h-auto w-full" />
       </button>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <button type="button" className="btn" onClick={() => setOpen(true)}>View full size</button>
-        <a className="btn btn-paper" href={full(b)} download>Download poster</a>
+        <button type="button" className="btn" onClick={() => setOpen(true)}>View Full Size</button>
+        <a className="btn btn-paper" href={full(b)} download>Download Poster</a>
         {banners.length > 1 && (
           <>
             <button type="button" className="btn btn-paper" onClick={() => setI((i - 1 + banners.length) % banners.length)}>Previous</button>

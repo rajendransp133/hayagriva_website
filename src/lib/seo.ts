@@ -8,13 +8,16 @@ import { getMode, getPics } from "@/lib/data";
  * Next replaces the whole `openGraph` object when a page sets one, so every page goes
  * through here to keep the share picture (admin slot `brand.share`) attached.
  */
+export const HOME_TITLE = `${SITE.name} – CBSE School in Pudukkottai`;
+
 export async function seo({ path, title, description, image, type = "website" }: {
   path: string; title?: string; description?: string; image?: string | null; type?: "website" | "article";
 }): Promise<Metadata> {
   const [pics, mode] = await Promise.all([getPics(), description ? null : getMode()]);
   const share = image || pic(pics, "brand.share");
-  description ??= `CBSE school in Kaikurichi, Pudukkottai for ${SITE.classes}.${mode?.open ? ` Admissions open for ${mode.year}.` : ""} Smart classrooms, AC school bus, nutritious lunch and a safe, green campus on Aranthangi Road.`;
-  const full = title ? `${title} · ${SITE.name}` : `${SITE.name} · CBSE school in Pudukkottai`;
+  // Search phrases parents use: "CBSE school in Pudukkottai", "English medium school", "LKG admission".
+  description ??= `English-medium CBSE school in Kaikurichi, Pudukkottai for ${SITE.classes}.${mode?.open ? ` Admissions open for ${mode.year}.` : ""} Smart classrooms, AC school bus, nutritious lunch, safe green campus.`;
+  const full = title ? `${title} | ${SITE.name}` : HOME_TITLE;
   return {
     ...(title ? { title } : {}),
     description,

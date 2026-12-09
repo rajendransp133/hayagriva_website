@@ -133,6 +133,7 @@ create table if not exists public.settings (
 alter table public.settings add column if not exists vision_text text;
 alter table public.settings add column if not exists mission_text text;
 alter table public.settings add column if not exists admission_year text default '2027–28';
+alter table public.settings add column if not exists social_links text;
 
 -- Page pictures: admin replacements for the pictures on each page (slots in src/lib/images.ts).
 create table if not exists public.site_images (

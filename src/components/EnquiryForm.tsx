@@ -10,14 +10,13 @@ const EMPTY: Record<Field, string> = { parent_name: "", child_name: "", phone: "
 const ORDER: Field[] = ["parent_name", "child_name", "phone", "class_applying", "email", "message"];
 
 /** The form bar (parent · child · phone · class · send), with optional extra fields (email, message). */
-/** `year`: admissions year for the class label; null while admissions are closed. */
+/** `year`: admissions year (kept for callers; the class field is labelled "Select Class" in both modes). */
 /**
  * Every field is controlled, so a failed submit keeps what the parent typed (React 19 resets
  * uncontrolled forms after an action). Each field has a visible label; errors show under their
  * field, are linked with aria-describedby, and focus moves to the first one.
  */
-export default function EnquiryForm({ full = false, tone = "saffron", year = null }: { full?: boolean; tone?: "saffron" | "teal"; year?: string | null }) {
-  const classLabel = year ? `Class for ${year}` : "Class";
+export default function EnquiryForm({ full = false, tone = "saffron" }: { full?: boolean; tone?: "saffron" | "teal"; year?: string | null }) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, null);
   const [v, setV] = useState(EMPTY);
   const formRef = useRef<HTMLFormElement>(null);
@@ -61,14 +60,14 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
   const errText = saffron ? "text-[#8a1c1c]" : "text-saffron-light";
   const inputCls = "cell-input w-full bg-transparent text-(length:--t-body) font-semibold outline-none placeholder:font-normal placeholder:opacity-70";
 
-  const cell = (k: Field, label: string, required: boolean, control: React.ReactNode, extra = "") => {
+  const cell = (k: Field, label: string, required: boolean | null, control: React.ReactNode, extra = "") => {
     const e = err(k);
     return (
       <div className={extra}>
         <label className={`${cellBase} min-h-[72px] md:min-h-[88px] ${e ? invalid : ""}`}>
           <span className="text-(length:--t-small) font-semibold">
             {label}
-            {required ? <span aria-hidden="true"> *</span> : <span className="font-normal"> (optional)</span>}
+            {required ? <span aria-hidden="true"> *</span> : required === false ? <span className="font-normal"> (optional)</span> : null}
           </span>
           {control}
         </label>
@@ -96,12 +95,12 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
     <form ref={formRef} action={action} className="grid gap-3" noValidate>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {cell("parent_name", "Parent's name", true, <input {...a11y("parent_name", true)} autoComplete="name" className={inputCls} />)}
-        {cell("child_name", "Child's name", true, <input {...a11y("child_name", true)} autoComplete="off" className={inputCls} />)}
-        {cell("phone", "Phone number", true, <input {...a11y("phone", true)} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" className={inputCls} />)}
-        {cell("class_applying", classLabel, false, (
+        {cell("parent_name", "Parent's Name", true, <input {...a11y("parent_name", true)} autoComplete="name" className={inputCls} />)}
+        {cell("child_name", "Child's Name", true, <input {...a11y("child_name", true)} autoComplete="off" className={inputCls} />)}
+        {cell("phone", "Phone Number", true, <input {...a11y("phone", true)} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" className={inputCls} />)}
+        {cell("class_applying", "Select Class", null, (
           <select {...a11y("class_applying")} className={`${inputCls} -ml-1 cursor-pointer`}>
-            <option value="">Choose a class</option>
+            <option value="">Choose a Class</option>
             {CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         ))}
@@ -110,7 +109,7 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
           disabled={pending}
           className={`min-h-[72px] rounded-[18px] text-(length:--t-body) font-bold transition-[transform,background-color] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:col-span-2 md:min-h-[88px] lg:col-span-1 ${saffron ? "bg-ink text-paper hover:bg-teal-deep" : "bg-saffron text-ink hover:bg-saffron-light"}`}
         >
-          {pending ? "Sending…" : "Send enquiry"}
+          {pending ? "Sending…" : "Send Enquiry"}
         </button>
       </div>
       {full && (
@@ -120,9 +119,8 @@ export default function EnquiryForm({ full = false, tone = "saffron", year = nul
         </div>
       )}
       <div className="flex flex-wrap gap-x-6 gap-y-1 text-(length:--t-small)">
-        <p aria-hidden="true">* required</p>
+        <p><span aria-hidden="true">* required fields or </span>Call <a className="link inline-block py-0.5" href="tel:+918122623546">+91 81226 23546</a></p>
         <p role="alert" className={`font-semibold ${errText}`}>{state && !state.ok ? state.message : null}</p>
-        <p>Or call <a className="link inline-block py-0.5" href="tel:+918122623546">+91 81226 23546</a></p>
       </div>
     </form>
   );
