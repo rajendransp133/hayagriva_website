@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Settings } from "@/lib/types";
 import { SITE } from "@/lib/site";
+import Social from "@/components/Social";
 import type { Mode } from "@/lib/mode";
 
 const LINKS: [string, string][] = [
@@ -31,6 +32,10 @@ export default function Footer({ settings, mode, logo }: { settings: Settings; m
             </span>
           </Link>
           <p className="mt-6 max-w-[34ch] font-display text-(length:--t-lead) leading-snug">{SITE.tagline}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <p className="text-(length:--t-small) font-semibold text-saffron-light">Follow Us</p>
+            <Social />
+          </div>
         </div>
         <div className="lg:col-span-6 lg:text-right">
           <p className="text-(length:--t-body) font-semibold text-saffron-light">{mode.open ? `Admissions ${mode.year}` : "Call or WhatsApp the School Office"}</p>

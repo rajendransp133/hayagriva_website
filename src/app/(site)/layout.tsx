@@ -5,7 +5,7 @@ import Popup from "@/components/Popup";
 import Reveal from "@/components/Reveal";
 import { getPics, getPopups, getSettings } from "@/lib/data";
 import { pic } from "@/lib/images";
-import { SITE } from "@/lib/site";
+import { SITE, SOCIAL } from "@/lib/site";
 import { modeFrom } from "@/lib/mode";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -14,7 +14,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const mode = modeFrom(settings);
   // Structured data for Google (School + WebSite). Uses the same facts as the page footer.
   // Google Business Profile, Facebook, Instagram, YouTube… (admin → Settings, one link per line).
-  const sameAs = (settings.social_links ?? "").split(/\s+/).filter((u) => /^https?:\/\//.test(u));
+  const sameAs = [...new Set([...SOCIAL.map((s) => s.href), ...(settings.social_links ?? "").split(/\s+/).filter((u) => /^https?:\/\//.test(u))])];
   const abs = (u: string) => (u.startsWith("http") ? u : SITE.url + u);
   const jsonLd = {
     "@context": "https://schema.org",

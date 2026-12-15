@@ -28,6 +28,13 @@ export const SITE = {
   ageCutoff: "31 July 2027",
 };
 
+// School pages on social media (footer + Contact page + JSON-LD sameAs).
+export const SOCIAL = [
+  { name: "X", label: "Hayagriva on X", href: "https://x.com/Hayagriva_Pdk" },
+  { name: "Threads", label: "Hayagriva on Threads", href: "https://www.threads.com/@hayagriva_international_school" },
+  { name: "LinkedIn", label: "Hayagriva on LinkedIn", href: "https://www.linkedin.com/in/hayagriva-international-school" },
+] as const;
+
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
 export const NAV: NavItem[] = [

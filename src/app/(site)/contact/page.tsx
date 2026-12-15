@@ -6,6 +6,7 @@ import { getPics, getSettings } from "@/lib/data";
 import { pic } from "@/lib/images";
 import { modeFrom } from "@/lib/mode";
 import { SITE } from "@/lib/site";
+import Social from "@/components/Social";
 
 export const generateMetadata = () => seo({ path: "/contact", title: "Contact – School on Aranthangi Road, Pudukkottai", description: "Address, phone, email and map for Hayagriva International School (CBSE), Aranthangi Road, Kaikurichi, Pudukkottai, and its admission office in Periyar Nagar." });
 export const revalidate = 300;
@@ -40,6 +41,8 @@ export default async function Contact() {
               <h2 className="font-display text-(length:--t-h3) font-bold leading-tight">Phone & Email</h2>
               <a href={tel} className="link mt-3 block text-(length:--t-card) font-bold">{s.phone}</a>
               <a href={`mailto:${s.email}`} className="link mt-1 block text-(length:--t-body)">{s.email}</a>
+              <p className="mt-5 text-(length:--t-small) font-semibold">Follow Us</p>
+              <Social tone="light" className="mt-2" />
             </div>
           </div>
           <div className="col-span-12 min-h-[420px] overflow-hidden rounded-[24px] bg-teal-light lg:col-span-7" data-reveal>
