@@ -13,9 +13,13 @@ import { createSessionClient } from "@/lib/supabase/server";
 export const requireAdmin = cache(async () => {
   if (!hasSupabase) redirect("/admin/setup");
   const supabase = await createSessionClient();
-  const [{ data: auth }, { data: ok }] = await Promise.all([supabase.auth.getClaims(), supabase.rpc("is_admin")]);
+  const [{ data: auth }, first] = await Promise.all([supabase.auth.getClaims(), supabase.rpc("is_admin")]);
   const claims = auth?.claims;
   if (!claims?.sub) redirect("/admin/login");
-  if (!ok) redirect("/admin/login?error=not-admin");
+  let ok = first.data;
+  // The parallel call can go out with a token that getClaims has just refreshed: ask once more with the fresh one.
+  if (ok !== true) ok = (await supabase.rpc("is_admin")).data;
+  if (ok === false) redirect("/admin/login?error=not-admin");
+  if (ok !== true) redirect("/admin/login");
   return { supabase, user: { id: claims.sub, email: (claims.email as string | undefined) ?? "" } };
 });

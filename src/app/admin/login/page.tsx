@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { createBrowser } from "@/lib/supabase/browser";
 
 function LoginForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const [error, setError] = useState(params.get("error") === "not-admin" ? "This account is not on the admin list." : "");
   const [busy, setBusy] = useState(false);
@@ -16,10 +15,20 @@ function LoginForm() {
     setBusy(true);
     setError("");
     const f = new FormData(e.currentTarget);
-    const { error } = await createBrowser().auth.signInWithPassword({ email: String(f.get("email")), password: String(f.get("password")) });
-    setBusy(false);
-    if (error) return setError("Email or password is wrong.");
-    router.replace("/admin");
+    const supabase = createBrowser();
+    const { error } = await supabase.auth.signInWithPassword({ email: String(f.get("email")).trim(), password: String(f.get("password")) });
+    if (error) {
+      setBusy(false);
+      return setError(/confirm/i.test(error.message) ? "This email is not confirmed yet." : "Email or password is wrong.");
+    }
+    const { data: ok, error: rpcError } = await supabase.rpc("is_admin");
+    if (!rpcError && ok === false) {
+      await supabase.auth.signOut();
+      setBusy(false);
+      return setError("This account is not on the admin list.");
+    }
+    // Full page load: the session cookie goes with the request, and no cached "/admin → login" redirect is reused.
+    window.location.assign("/admin");
   }
 
   return (
